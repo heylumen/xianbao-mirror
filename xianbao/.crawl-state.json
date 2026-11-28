@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "target": "https://new.xianbao.fun",
+  "target": "https://news.xianbao.fun",
   "allowed_categories": [
     "zuankeba",
     "xinzuanba",
@@ -31,19 +31,13 @@
     "xiaodao": 3
   },
   "pending": [
-    "/xinzuanba/318979.html",
-    "/xinzuanba/318981.html",
-    "/xinzuanba/318983.html",
-    "/xinzuanba/318984.html",
-    "/xinzuanba/318987.html",
-    "/xinzuanba/318988.html",
-    "/xinzuanba/318996.html",
-    "/xinzuanba/318999.html",
-    "/xinzuanba/319001.html",
-    "/xinzuanba/319002.html",
-    "/xinzuanba/319003.html",
-    "/xinzuanba/319007.html",
-    "/xinzuanba/319008.html"
+    "/xinzuanba/319009.html",
+    "/xinzuanba/319013.html",
+    "/xinzuanba/319015.html",
+    "/xinzuanba/319017.html",
+    "/xinzuanba/319019.html",
+    "/xinzuanba/319020.html",
+    "/xinzuanba/319023.html"
   ],
   "pending_fails": {
     "/xinzuanba/313332.html": 1,
@@ -3082,33 +3076,40 @@
     "/xinzuanba/319007.html": 1,
     "/xinzuanba/319008.html": 1,
     "/xinzuanba/318988.html": 1,
-    "/xinzuanba/318984.html": 1
+    "/xinzuanba/318984.html": 1,
+    "/xinzuanba/319009.html": 1,
+    "/xinzuanba/319013.html": 1,
+    "/xinzuanba/319015.html": 1,
+    "/xinzuanba/319017.html": 1,
+    "/xinzuanba/319019.html": 1,
+    "/xinzuanba/319020.html": 1,
+    "/xinzuanba/319023.html": 1
   },
   "crawled": {
     "/category-zuankeba/": {
-      "hash": "4b285d47faa38f83bb70b788a2a1861d8a1f53119e6bf4842f6575a81dc1e2bf",
+      "hash": "409fb4da7987f6bdf466c526ad612cb0f36e7a45ce7e079ea968d2d23f312920",
       "local": "category-zuankeba/index.html",
-      "last_check": "2026-11-28T13:55:25+0000"
+      "last_check": "2026-11-28T22:47:24+0000"
     },
     "/category-xinzuanba/": {
-      "hash": "585b09effb2dc8a6b2f6e0782af3d885fe38fd4c5c60add9770e442efe9f490a",
+      "hash": "15ad3c48341d03cbde731cbba04c4a10b4367faff1ea4468c6abbf7d98228e01",
       "local": "category-xinzuanba/index.html",
-      "last_check": "2026-11-28T13:55:26+0000"
+      "last_check": "2026-11-28T22:47:26+0000"
     },
     "/category-xiaodigu/": {
-      "hash": "3e109a665f08069ac69c0a1d261fd21d133045931a01286903b219242493c0d6",
+      "hash": "093fc5cc5d100f2bdfe6eb4e0cdf774a46d759eefccdf00a2edc36892574ed75",
       "local": "category-xiaodigu/index.html",
-      "last_check": "2026-11-28T13:55:29+0000"
+      "last_check": "2026-11-28T22:47:27+0000"
     },
     "/category-huluxia/": {
-      "hash": "f9158750b8c927415073eed9c1f0efa7ceafd1e38a4105d56a17b1558888410f",
+      "hash": "28c7b5524c93c3c2141f429d47467f6eaffac1326a1ca384b458f2819804f807",
       "local": "category-huluxia/index.html",
-      "last_check": "2026-11-28T13:55:31+0000"
+      "last_check": "2026-11-28T22:47:29+0000"
     },
     "/category-xiaodao/": {
       "hash": "3a9a144ddbb02ece2787974ae219fe8ad4c5f821c58c848101172c259678121b",
       "local": "category-xiaodao/index.html",
-      "last_check": "2026-11-28T13:55:32+0000"
+      "last_check": "2026-11-28T22:47:30+0000"
     },
     "/category-zuankeba/2/": {
       "hash": "0193ddd7ac4f9aae4d252a9aaec61a051cc7993862907f59b705926a37e19cfd",
@@ -170341,369 +170342,369 @@
       "last_check": "2026-11-28T14:22:25+0000"
     },
     "/xiaodigu/7081183.html": {
-      "hash": "6a5daf945c77423344805ddc2d4642d80bca73f5d5f21adc9943e43df3b22e41",
+      "hash": "e2081c5fd8b930873d776bfe57953df27e6fe00b41fffee00344a4155bc290c7",
       "local": "xiaodigu/7081183.html",
-      "last_check": "2026-09-23T20:06:07+0000"
+      "last_check": "2026-11-28T22:50:26+0000"
     },
     "/zuankeba/7081318.html": {
-      "hash": "9b8d1a1507379cd786ccd44ecf3148411c35c91881a0f507f2e06c0b613b09c9",
+      "hash": "c4e822003d3ce1ec6def2854b616c638998772c9525ac6582b2afd2d40316377",
       "local": "zuankeba/7081318.html",
-      "last_check": "2026-09-23T20:06:10+0000"
+      "last_check": "2026-11-28T22:50:30+0000"
     },
     "/xiaodigu/7081228.html": {
-      "hash": "1f657f13d22f7bc08eb00fde16bfe02357dc68cb3b9dc2323cbccc9720b3b91a",
+      "hash": "0ed9f33d2b6b76e2dca286c74565c637ef415dfad1fc16d10c79720470dbbfb6",
       "local": "xiaodigu/7081228.html",
-      "last_check": "2026-09-23T20:06:14+0000"
+      "last_check": "2026-11-28T22:50:34+0000"
     },
     "/zuankeba/7081451.html": {
-      "hash": "0536571c018ee0992bcdac0d7e0589bda8e0f3c761b799dea5bc7ab0a3ef1388",
+      "hash": "26564ed5e6f38ae9bad4628d43c1c37b11ccf9d80017be986f6d2101fa0af257",
       "local": "zuankeba/7081451.html",
-      "last_check": "2026-09-23T20:06:17+0000"
+      "last_check": "2026-11-28T22:50:37+0000"
     },
     "/xiaodigu/7081251.html": {
-      "hash": "4001e152b073a5d062286d941b242fe2ef786e1898beab04fda099f7533cc189",
+      "hash": "2e7dad19cf9e5246b21449260bc9f094ad45aef4deddc1d806284e3e1266bd5f",
       "local": "xiaodigu/7081251.html",
-      "last_check": "2026-09-23T20:06:21+0000"
+      "last_check": "2026-11-28T22:50:42+0000"
     },
     "/zuankeba/7081527.html": {
-      "hash": "a7315f0c754bb4800519495ae44d22bf4c35b951f9a20269fdf135c6fec178dd",
+      "hash": "135f554f1275b82ab1fe1fa1c448a083acb7542aab21157a52237a1dfc08c2bc",
       "local": "zuankeba/7081527.html",
-      "last_check": "2026-09-23T20:06:25+0000"
+      "last_check": "2026-11-28T22:50:46+0000"
     },
     "/xinzuanba/7079687.html": {
-      "hash": "11c40d7fea276391ef7b445151f6e69a9249a582c7ccc0f3368b212221752a5b",
+      "hash": "f214068b9611a4585294fa3865ef23b3bdd3bfe4f244cbbe04f429ed103ad40b",
       "local": "xinzuanba/7079687.html",
-      "last_check": "2026-09-23T20:06:31+0000"
+      "last_check": "2026-11-28T22:50:51+0000"
     },
     "/xiaodigu/7081357.html": {
-      "hash": "83a77f5eaeb72087d52fed376c1bf95c043d910ec838e3997cb47b22e13f9b30",
+      "hash": "c4e6016812c6f4d39b1c6857f17656905bd1d8146c809668458495d4aeceaafb",
       "local": "xiaodigu/7081357.html",
-      "last_check": "2026-09-23T20:06:35+0000"
+      "last_check": "2026-11-28T22:50:55+0000"
     },
     "/zuankeba/7081533.html": {
-      "hash": "0bb55e3603e8476dcee4eefbffe25f263402d7db80dc8801279b1b61a89bd9a0",
+      "hash": "43246f57d729d02ce535f17aedf8a30ea3e31169dc96e41427548b51142aef5e",
       "local": "zuankeba/7081533.html",
-      "last_check": "2026-09-23T20:06:38+0000"
+      "last_check": "2026-11-28T22:50:59+0000"
     },
     "/xinzuanba/7080651.html": {
-      "hash": "12922dfceb2ad9c97824cd64b24ac365518297f44a108ea9f084c646778c6861",
+      "hash": "27f6ed55dcb74a6e5abf306469832dc41edb88e31821df58d3714502fda2ff79",
       "local": "xinzuanba/7080651.html",
-      "last_check": "2026-09-23T20:06:43+0000"
+      "last_check": "2026-11-28T22:51:04+0000"
     },
     "/xiaodigu/7081377.html": {
-      "hash": "67cef5bc2668a82f5fb435282fe11b9af8003ab62ec1f3d3f8ca243832506475",
+      "hash": "9b454e769907d5721a6a5b1d378f5625b56b4384c0bf5c20a757fcd54aec3d74",
       "local": "xiaodigu/7081377.html",
-      "last_check": "2026-09-23T20:06:46+0000"
+      "last_check": "2026-11-28T22:51:07+0000"
     },
     "/zuankeba/7081541.html": {
-      "hash": "c3d5f8e30735d66f2ea088435a3008ce39fdfecbe52af6d0a9c69e4195b93774",
+      "hash": "7a0767947313b3245f85ca1f783a90a3db1d972836a278fd36bdf8103de14eab",
       "local": "zuankeba/7081541.html",
-      "last_check": "2026-09-23T20:06:49+0000"
+      "last_check": "2026-11-28T22:51:11+0000"
     },
     "/xinzuanba/7081520.html": {
-      "hash": "f9148ea8c6e01e57dca65a7a3567bc1d43e7a27561f6210dc616e7df143ff29d",
+      "hash": "55b50580dfbda77fa26b43a6a236049902455cf0b9c86d86b6de0d8a2090aaf1",
       "local": "xinzuanba/7081520.html",
-      "last_check": "2026-09-23T20:06:53+0000"
+      "last_check": "2026-11-28T22:51:16+0000"
     },
     "/xiaodigu/7081402.html": {
-      "hash": "14e1dfa2e1cc5b445a293580305ae8b384ba8ac986125dd10ce90ed4217c2d32",
+      "hash": "cc85901adfe8eaa2943457a42373f0b7fbb1b2cccabbdee7eb24b5e55278727c",
       "local": "xiaodigu/7081402.html",
-      "last_check": "2026-09-23T20:06:56+0000"
+      "last_check": "2026-11-28T22:51:19+0000"
     },
     "/zuankeba/7081547.html": {
-      "hash": "3c3531bb48eabf9a82743c3a4dc4da13623470ff13996ec23fbf325ba02d25b7",
+      "hash": "c49d76e0c813ec17d9c346b8c7481bf996c0e99e8da9d78caeeb0a3e45158096",
       "local": "zuankeba/7081547.html",
-      "last_check": "2026-09-23T20:07:00+0000"
+      "last_check": "2026-11-28T22:51:23+0000"
     },
     "/xinzuanba/7081565.html": {
-      "hash": "35a9f295695e01fe4387da62cc31f60ae5373eac7668859f8628135ad57807a9",
+      "hash": "d768e730111dc3e67b3636f6a47f59ac413bb82e576cdaddeb6d8e68416f995f",
       "local": "xinzuanba/7081565.html",
-      "last_check": "2026-09-23T20:07:03+0000"
+      "last_check": "2026-11-28T22:51:27+0000"
     },
     "/xiaodigu/7081454.html": {
-      "hash": "3addc9e7d3673bdc335b2e612543619f476766d430563d32ec0a5b1a098b53b0",
+      "hash": "363fa8cabfd63f70f9f8300102e53d99bd0d95c76da2434130312c3e5dec4935",
       "local": "xiaodigu/7081454.html",
-      "last_check": "2026-09-23T20:07:07+0000"
+      "last_check": "2026-11-28T22:51:31+0000"
     },
     "/zuankeba/7081571.html": {
-      "hash": "6e697cf14f88b201122f649a09f6009548b51f0886564aa0001b11edbe2e088e",
+      "hash": "cd18afa31e07a93b14ffda6eb6a1f26b8bcf0a05966ce8205b88e1fe12e38466",
       "local": "zuankeba/7081571.html",
-      "last_check": "2026-09-23T20:07:10+0000"
+      "last_check": "2026-11-28T22:51:35+0000"
     },
     "/xinzuanba/7081738.html": {
-      "hash": "a29c1541a8482d3f463ba8c5e309ab6bcfb6e3a50f6ffda9dfe612f5b5e8a835",
+      "hash": "9f755fa47fd35858acdf0305d1735c1a3c5f27a75cf973fc5819b742f1790dba",
       "local": "xinzuanba/7081738.html",
-      "last_check": "2026-09-23T20:07:14+0000"
+      "last_check": "2026-11-28T22:51:39+0000"
     },
     "/xiaodigu/7081470.html": {
-      "hash": "f238278b510d068df52eec05942aa355ababcce9614b46e7f70e120c44751b85",
+      "hash": "47917057770ade871a965434922528b5eda8c3a858714f6407faddff2f16f31d",
       "local": "xiaodigu/7081470.html",
-      "last_check": "2026-09-23T20:07:17+0000"
+      "last_check": "2026-11-28T22:51:43+0000"
     },
     "/zuankeba/7081595.html": {
-      "hash": "2b2d9bfc388027b03df794671ce5a963df9617d83e61f2772d71f19b080ac4b1",
+      "hash": "91164011afe2c6631878c6c80840233c9fa4840b5c12e8eed76e096c36d6b261",
       "local": "zuankeba/7081595.html",
-      "last_check": "2026-09-23T20:07:21+0000"
+      "last_check": "2026-11-28T22:51:46+0000"
     },
     "/xinzuanba/7081818.html": {
-      "hash": "bbc2173182dc695b53302799b2c937024d9e90c903422b2bdb5ceba832d8f1ed",
+      "hash": "917d8a95339053cbf3865b58df38ac6f8c3bb192ed26e18510fed3e2c0852450",
       "local": "xinzuanba/7081818.html",
-      "last_check": "2026-09-23T20:07:24+0000"
+      "last_check": "2026-11-28T22:51:51+0000"
     },
     "/xiaodigu/7081530.html": {
-      "hash": "d44b402b2561f9362a89b947a65bee9154e7ce450b0f9e4bc753011ea627d9d9",
+      "hash": "dfb6778dd8e1c7d3b002fdb62de27b8b03acc9465d418c2dc0d7cead9fb2186d",
       "local": "xiaodigu/7081530.html",
-      "last_check": "2026-09-23T20:07:28+0000"
+      "last_check": "2026-11-28T22:51:54+0000"
     },
     "/zuankeba/7081690.html": {
-      "hash": "187eda35741cec00d045f09745f6edd82a7567107fe75802c959adb3e33a27d0",
+      "hash": "77aaccb0a25351054762bee110243c02183195cd57d7b538f1dc9d44ad7ba6ad",
       "local": "zuankeba/7081690.html",
-      "last_check": "2026-09-23T20:07:32+0000"
+      "last_check": "2026-11-28T22:51:59+0000"
     },
     "/xinzuanba/7081854.html": {
-      "hash": "8bbdd1326be9955bba6a9a85d83e7b3e7bb04ca2e875dd4546b73d98ab247d4c",
+      "hash": "eff1db70a310a920b27caf10cbda2be5d45d961dfffbd03fb0d98bff95309ec7",
       "local": "xinzuanba/7081854.html",
-      "last_check": "2026-09-23T20:07:36+0000"
+      "last_check": "2026-11-28T22:52:03+0000"
     },
     "/xiaodigu/7081584.html": {
-      "hash": "f1b4a942da6ac0e653ff71a44ca01374c8c5fd6171a5036666aef6d248d7efa4",
+      "hash": "43e63ca49317de3eac6899020f243c10a0315bcdbcb59e3b4922ba6440fbd3e4",
       "local": "xiaodigu/7081584.html",
-      "last_check": "2026-09-23T20:07:40+0000"
+      "last_check": "2026-11-28T22:52:07+0000"
     },
     "/zuankeba/7081752.html": {
-      "hash": "9158d6f491e1f12bfb5dc2dd148ed87672f6caf0b4976b1d7da9de2b01880e7a",
+      "hash": "96c115a7c67527e99d097f5907585d9e5772e51d24e418a2e5e85ddcd2e817b4",
       "local": "zuankeba/7081752.html",
-      "last_check": "2026-09-23T20:07:44+0000"
+      "last_check": "2026-11-28T22:52:11+0000"
     },
     "/xiaodigu/7081590.html": {
-      "hash": "4a69d0b187a0018de2e69aedfd31178b8dee19466e704fb8569c5768b71f802b",
+      "hash": "326f58858e5bb687bcc8b03365efc01d131a0c34602e6fade4e2a9c261d843f8",
       "local": "xiaodigu/7081590.html",
-      "last_check": "2026-09-23T20:07:49+0000"
+      "last_check": "2026-11-28T22:52:15+0000"
     },
     "/zuankeba/7081856.html": {
-      "hash": "524b609ffc8e1e6dcdfd4a19edcf8cdf6e605f9d167ca13478ed72570932a05f",
+      "hash": "f35733576bc02d368abd65551a1d3337e2dffcbffc4ad27c80cd624d26f47bce",
       "local": "zuankeba/7081856.html",
-      "last_check": "2026-09-23T20:07:52+0000"
+      "last_check": "2026-11-28T22:52:19+0000"
     },
     "/xiaodigu/7081631.html": {
-      "hash": "fc836139eeb9fafee94298b06646e29e1be5e5239f7129f7e24adc13c607c782",
+      "hash": "22f5902b7fba3902f7a19fdda423ad6cc192a57b2aa770065e011dc1fa1d03ce",
       "local": "xiaodigu/7081631.html",
-      "last_check": "2026-09-23T20:07:57+0000"
+      "last_check": "2026-11-28T22:52:23+0000"
     },
     "/zuankeba/7081878.html": {
-      "hash": "27d4da42c17a6cce2293aa201698cbe85e86a8ed6457073171e6065426433a97",
+      "hash": "ac9e07aa620ffc03f8d41ec83dee27022646690ec2d645c6890e42ed5f92a008",
       "local": "zuankeba/7081878.html",
-      "last_check": "2026-09-23T20:08:00+0000"
+      "last_check": "2026-11-28T22:52:27+0000"
     },
     "/xiaodigu/7081674.html": {
-      "hash": "8c1852740127c178afefac8e50085850302fa10da51e458ff2b86cbccf3eb5c5",
+      "hash": "1fc802a2b53b8cb7c1b8018452727b11ec7e66eb9fd10b65532c012917e0d8de",
       "local": "xiaodigu/7081674.html",
-      "last_check": "2026-09-23T20:08:04+0000"
+      "last_check": "2026-11-28T22:52:32+0000"
     },
     "/zuankeba/7081902.html": {
-      "hash": "a5105f4d3544edc818763641fa05f63d4c31740f6816cf1277cf4f866c9b523d",
+      "hash": "f26af6ba69ff57be7a8fbb22004048535a5828cd79a95ee2c3114766db510da1",
       "local": "zuankeba/7081902.html",
-      "last_check": "2026-09-23T20:08:08+0000"
+      "last_check": "2026-11-28T22:52:36+0000"
     },
     "/xiaodigu/7081693.html": {
-      "hash": "44bca9647ed1e5e830255694dd01fd12672829a45970f0aad7e8566db2e41f96",
+      "hash": "3c162988c09b8a016d7740e93ac58279af7da29506d1429aa11c4b40ab1c4e40",
       "local": "xiaodigu/7081693.html",
-      "last_check": "2026-09-23T20:08:12+0000"
+      "last_check": "2026-11-28T22:52:40+0000"
     },
     "/xiaodigu/7081694.html": {
-      "hash": "747936d27f4d198dd16c865b5d970dfd0a875d8670d9299a64e101a5c12c0785",
+      "hash": "2cea16bf7be3cff343b190d2394911c6974a19475f102b4c4b1d9cb45b297e18",
       "local": "xiaodigu/7081694.html",
-      "last_check": "2026-09-23T20:08:17+0000"
+      "last_check": "2026-11-28T22:52:43+0000"
     },
     "/xiaodigu/7081704.html": {
-      "hash": "c6bda2063b14229fecfa24a1eb40dd4647b6cef8fd8efeb27818e43a12ca98ba",
+      "hash": "d14e516cb4682b7b123923f00e6f60fa861eb7648c3696fda24a5fe4cd35b734",
       "local": "xiaodigu/7081704.html",
-      "last_check": "2026-09-23T20:08:21+0000"
+      "last_check": "2026-11-28T22:52:47+0000"
     },
     "/xiaodigu/7081750.html": {
-      "hash": "17c5d44d50ea6cb1574fa4f0f1991d079f30ff2a6e6aee4de766d779391f7225",
+      "hash": "d5017dae4ffb0a9bb192f3a27c3494a9fe0b48a43eb4688a16d3244e27ce622d",
       "local": "xiaodigu/7081750.html",
-      "last_check": "2026-09-23T20:08:26+0000"
+      "last_check": "2026-11-28T22:52:51+0000"
     },
     "/xiaodigu/7081824.html": {
-      "hash": "58adcbebfd30d9f979b03865e208d7adb09fc309b5995c222aece0c07b94a594",
+      "hash": "ce1c3ba207a56c86bb53f6491caef5020e2ec3b7212d3d8d99d57c3b87741bb3",
       "local": "xiaodigu/7081824.html",
-      "last_check": "2026-09-23T20:08:29+0000"
+      "last_check": "2026-11-28T22:52:55+0000"
     },
     "/xiaodigu/7081827.html": {
-      "hash": "73cac5f17be97cea17cce1cf8bf645c6c385c5e31f211459d184f94028e74fa0",
+      "hash": "a390e4b3e150898343212b6d70e236255357ec430efc4878ee112936d7f25aff",
       "local": "xiaodigu/7081827.html",
-      "last_check": "2026-09-23T20:08:33+0000"
+      "last_check": "2026-11-28T22:52:59+0000"
     },
     "/xiaodigu/7081896.html": {
-      "hash": "962059e257eb61cad534da1c38f8459a88bde49370fcfd50bfcdeaccf70fa0e7",
+      "hash": "82cff5465d89dd0c836c468cff0a4bfa5e9657283caa310e800059eea72acc3e",
       "local": "xiaodigu/7081896.html",
-      "last_check": "2026-09-23T20:08:36+0000"
+      "last_check": "2026-11-28T22:53:03+0000"
     },
     "/xiaodigu/7081917.html": {
-      "hash": "0c94ea100f0a42b8d3508a6899b5f2d3eee57635946e9c1883f4138ab2587a31",
+      "hash": "3f6a0050245f49c6e86b4ae746936cbe6fe79f1b5ee49500317ef75aa44eedf7",
       "local": "xiaodigu/7081917.html",
-      "last_check": "2026-09-23T20:08:40+0000"
+      "last_check": "2026-11-28T22:53:07+0000"
     },
     "/xiaodigu/7081920.html": {
-      "hash": "3dc84d414c8d1ee735e84afce7d8a7f51b9aa77608ea169c9cb4f5a0bc4688a6",
+      "hash": "e3302ccde045613242c15bf95791ba7528258f02f141e0ed49000dda470ea3a8",
       "local": "xiaodigu/7081920.html",
-      "last_check": "2026-09-23T20:08:43+0000"
+      "last_check": "2026-11-28T22:53:11+0000"
     },
     "/xiaodigu/7081943.html": {
-      "hash": "6bd6f65ffa0b5543e79a811c4b0a9eeda8437d2f035cdba55350b3ac04d9e037",
+      "hash": "5dfd9801f5dccff6404585ccef4b5b218533e075499b4652c1ea29d8a6ff6537",
       "local": "xiaodigu/7081943.html",
-      "last_check": "2026-09-23T20:08:46+0000"
+      "last_check": "2026-11-28T22:53:15+0000"
     },
     "/xiaodigu/7081960.html": {
-      "hash": "34e643d02ee8ee6ad84555c6589f863802934d46364d2b2c3abca8a7307c1b4e",
+      "hash": "56d0543f9cf3c45455f59f1a4d52f941ad0bee7a0605e39d66fad26c4160482b",
       "local": "xiaodigu/7081960.html",
-      "last_check": "2026-09-24T09:47:22+0000"
+      "last_check": "2026-11-28T22:53:19+0000"
     },
     "/zuankeba/7081990.html": {
-      "hash": "c2989b3484dd72a22a244b7515d5f6a056d191c73979135365845c3d1fcf2889",
+      "hash": "84d7d2ea2b060faadc47980ff13a7e494970d900d380947c0423e9e2cb361685",
       "local": "zuankeba/7081990.html",
-      "last_check": "2026-09-24T09:47:26+0000"
+      "last_check": "2026-11-28T22:53:23+0000"
     },
     "/xiaodao/7084692.html": {
-      "hash": "2071354f963eaafd06e8362b673db7cd39061bde9a49b4d84dadb9a6d8d25278",
+      "hash": "3fe5f77a580398e5da742fe35f87f7db04f684d78ccc29ac503dee88f09b3fe4",
       "local": "xiaodao/7084692.html",
-      "last_check": "2026-09-24T09:47:30+0000"
+      "last_check": "2026-11-28T22:53:27+0000"
     },
     "/huluxia/7082818.html": {
-      "hash": "13296cd75d41cf5f4058a91de20935175f6930b6860f89011fc87be6e303de44",
+      "hash": "f46a089361f223c5ec39b0873995d74608894725a76582b9bee95dabdaaf674c",
       "local": "huluxia/7082818.html",
-      "last_check": "2026-09-24T09:47:35+0000"
+      "last_check": "2026-11-28T22:53:31+0000"
     },
     "/xiaodigu/7082000.html": {
-      "hash": "c1d3afa0ecacf9b7410bce769b08e3cf80a15a8a08bd40eb28024e256254178b",
+      "hash": "a59b7e3137f9ca0a7cd055003acb2bd608a3d7ca23d50c155bd8ac8afb6e7593",
       "local": "xiaodigu/7082000.html",
-      "last_check": "2026-09-24T09:47:39+0000"
+      "last_check": "2026-11-28T22:53:35+0000"
     },
     "/zuankeba/7082063.html": {
-      "hash": "46458b05af2daa3b14742376568f7ac98136511e104f130233f0f6c41df01833",
+      "hash": "28fe27870639b16b415446c2ed6e32b2ca995639a435573e9ea480b41aff17be",
       "local": "zuankeba/7082063.html",
-      "last_check": "2026-09-24T09:47:43+0000"
+      "last_check": "2026-11-28T22:53:39+0000"
     },
     "/xiaodao/7084695.html": {
-      "hash": "4271db218f648b37f87a52399a0d0630e72c6e20f4fff0a81f9dee3b18093372",
+      "hash": "e2b9d8b460df9c273596f65635903101a8302346ff3ada257b4135238925113a",
       "local": "xiaodao/7084695.html",
-      "last_check": "2026-09-24T09:47:48+0000"
+      "last_check": "2026-11-28T22:53:44+0000"
     },
     "/huluxia/7082824.html": {
-      "hash": "da8346b78cda444c3d97049ecec07afc2f5672fd58536d5897987c015f746fc8",
+      "hash": "6da6fdb9fd359863e5308d041c3437b5c7c72f58946767f91c685c320e0739c6",
       "local": "huluxia/7082824.html",
-      "last_check": "2026-09-24T09:47:54+0000"
+      "last_check": "2026-11-28T22:53:48+0000"
     },
     "/xiaodigu/7082029.html": {
-      "hash": "dac75e187632490d126214d51fb75d0ac24b9905815f1498d606a07a5caee8f3",
+      "hash": "3f80d56ba797bb3637ab638eb879a412d19a32aa16cc351089895b95a368abad",
       "local": "xiaodigu/7082029.html",
-      "last_check": "2026-09-24T09:47:57+0000"
+      "last_check": "2026-11-28T22:53:52+0000"
     },
     "/zuankeba/7082102.html": {
-      "hash": "58c022e6a07e205a98b27b36443070bf954d0cb1319e61f8eb12173ffc6affc1",
+      "hash": "de407aea8a7d08e1c6ac903e1c23d698a28b78fd0f55442734d129b04e14258f",
       "local": "zuankeba/7082102.html",
-      "last_check": "2026-09-24T09:48:02+0000"
+      "last_check": "2026-11-28T22:53:56+0000"
     },
     "/xiaodao/7084701.html": {
-      "hash": "887900dd0e896eede9e1d936d26971bf11a6ab24f384547b8e3429b885fd2c75",
+      "hash": "587aaae1dd256d6cea9a4283d28d226ad947f46702ef8ed32324bf6dfa718ec7",
       "local": "xiaodao/7084701.html",
-      "last_check": "2026-09-24T09:48:06+0000"
+      "last_check": "2026-11-28T22:54:00+0000"
     },
     "/huluxia/7082837.html": {
-      "hash": "299c93778f9d3dd728fc3705b6a141a03750196d7e99fc697c45eb3df510537b",
+      "hash": "716539c9a81692fc2a3f8ceb91831ef6cc781dda6959f6c597ea8ef0a2e5b76c",
       "local": "huluxia/7082837.html",
-      "last_check": "2026-09-24T09:48:12+0000"
+      "last_check": "2026-11-28T22:54:04+0000"
     },
     "/xiaodigu/7082030.html": {
-      "hash": "26229f6ce5d715693e9aae254515ce7b492d2d6f6d04b67f6adb99737f1c1407",
+      "hash": "dc3242aa75a149c517f02796d5286c689bd2a7173a3c626c79693b73ca9f9cbd",
       "local": "xiaodigu/7082030.html",
-      "last_check": "2026-09-24T09:48:16+0000"
+      "last_check": "2026-11-28T22:54:09+0000"
     },
     "/zuankeba/7082193.html": {
-      "hash": "a4d5fe5a597fb7182c6492dd0a6f25775202c4041ebe9c935d9d03a79e19ffa5",
+      "hash": "cd749749873eeffbdc6c16951a27c9467b8a1ace94feacc52aff219bc899a77c",
       "local": "zuankeba/7082193.html",
-      "last_check": "2026-09-24T09:48:20+0000"
+      "last_check": "2026-11-28T22:54:13+0000"
     },
     "/xiaodao/7085226.html": {
-      "hash": "600fd467278559b6c93dc8a402b19383ede19d1feeecd20efe4e954a5d740a49",
+      "hash": "7c970ae119b9189a8969ab22252dc83faff83b1d682e74451fa229949c4c69cd",
       "local": "xiaodao/7085226.html",
-      "last_check": "2026-09-24T09:48:25+0000"
+      "last_check": "2026-11-28T22:54:17+0000"
     },
     "/huluxia/7082844.html": {
-      "hash": "f958810f4f23ae4d506151d57c5fda2ca3e6f04adeab2b6ae39b274c809aa636",
+      "hash": "6ff0fa1e13d594b8271d4d1722214ad63717b3c9dde072f211d465e9b0bc0aad",
       "local": "huluxia/7082844.html",
-      "last_check": "2026-09-24T09:48:30+0000"
+      "last_check": "2026-11-28T22:54:21+0000"
     },
     "/xiaodigu/7082035.html": {
-      "hash": "ee1c5a0445627fd64c68ac148b08e213de4684908b55c36087f36f2216ce6d47",
+      "hash": "bca967050c05fa2800447e86f02f11c9f79efa17ed3903cdbe09178cb05dd304",
       "local": "xiaodigu/7082035.html",
-      "last_check": "2026-09-24T09:48:34+0000"
+      "last_check": "2026-11-28T22:54:25+0000"
     },
     "/zuankeba/7082256.html": {
-      "hash": "39406459ef7ca600c0cc215dc56c02aa199cf9cb2ec021a528414a33523005be",
+      "hash": "b21cd6371058d6ab6c9b8636b0199b4a154a385f461e65762058635acd556726",
       "local": "zuankeba/7082256.html",
-      "last_check": "2026-09-24T09:48:40+0000"
+      "last_check": "2026-11-28T22:54:29+0000"
     },
     "/huluxia/7082860.html": {
-      "hash": "dfb20d75a271fb0e719e2050272a19484bd7de6208ae59ac43d3681210599b52",
+      "hash": "e8f188d913813d3170efa0438b0b770ef51abee34ed847475d115b40d6e53aaf",
       "local": "huluxia/7082860.html",
-      "last_check": "2026-09-24T09:48:45+0000"
+      "last_check": "2026-11-28T22:54:34+0000"
     },
     "/xiaodigu/7082141.html": {
-      "hash": "c9f4c62a65af0c374e46e7d1149c55fc5630993f745f00cd1b1c40fa5ec64661",
+      "hash": "04fdafb25c4ab5ef10f7411818fd6a4a24fd3f4ef04db423e4c17bd1b10141ae",
       "local": "xiaodigu/7082141.html",
-      "last_check": "2026-09-24T09:48:49+0000"
+      "last_check": "2026-11-28T22:54:38+0000"
     },
     "/zuankeba/7082297.html": {
-      "hash": "abd5895213041148b78a6f91486fe1b595bb636053fbecd8afa00ad84c077aaf",
+      "hash": "3fe27a20d4c2e7d52e8b4f1b5338810f0c6fa414cdfec2f84e23c4a4065f45ab",
       "local": "zuankeba/7082297.html",
-      "last_check": "2026-09-24T09:48:53+0000"
+      "last_check": "2026-11-28T22:54:42+0000"
     },
     "/huluxia/7082866.html": {
-      "hash": "f19e1666122e2226e702e9521d5afd0d88fd4732fbd37b41c4e3bac4248efcd4",
+      "hash": "827ed21e8aee9b395ded4fcb69d08bd891856741fc19485024b4f78157a3438f",
       "local": "huluxia/7082866.html",
-      "last_check": "2026-09-24T09:48:58+0000"
+      "last_check": "2026-11-28T22:54:46+0000"
     },
     "/xiaodigu/7082154.html": {
-      "hash": "90d69e324d4efdd4f27e86ce654f19b704eb59e5faf0cd0a353cd86e8d7ddfa7",
+      "hash": "e47486e1b667ecb5767f11a597c14a15d494338648c633afd8856fa30eabe120",
       "local": "xiaodigu/7082154.html",
-      "last_check": "2026-09-24T09:49:01+0000"
+      "last_check": "2026-11-28T22:54:50+0000"
     },
     "/zuankeba/7082310.html": {
-      "hash": "08f9d8cf3ce616b571137172bbddadd79f3b8a354e67cd22ee3371be7b251bc7",
+      "hash": "08d8947dbd7b68a773faca4b3f164bff7a78e9f118dcffe57e8c192b465f4ef2",
       "local": "zuankeba/7082310.html",
-      "last_check": "2026-09-24T09:49:05+0000"
+      "last_check": "2026-11-28T22:54:54+0000"
     },
     "/huluxia/7082871.html": {
-      "hash": "3bfc6803ea51d169168751755e683121cb1fd34616b61870820ce06b692de131",
+      "hash": "991f288360870968c1bc78eee9e958b4e7b75eb2093b19b928294c8c4d8ddb44",
       "local": "huluxia/7082871.html",
-      "last_check": "2026-09-24T09:49:11+0000"
+      "last_check": "2026-11-28T22:54:59+0000"
     },
     "/xiaodigu/7082171.html": {
-      "hash": "e44fec8fa8ded020d92c2aab77af944dabd017bad233e04cbb5019337339ab8d",
+      "hash": "5ed01ff8e9b17509a891fa4c92f409a54b5bf1cfc7d2da4eb74779155ec6784c",
       "local": "xiaodigu/7082171.html",
-      "last_check": "2026-09-24T09:49:14+0000"
+      "last_check": "2026-11-28T22:55:03+0000"
     },
     "/zuankeba/7082336.html": {
-      "hash": "ec3b59bc867fac07ab5258bf3141fd69492d1fe8c4f2c3a09b14b33a948293fc",
+      "hash": "5f7bff3cd9ac55db198ee5bc954f18bc43b2377918c6ecbe641ea0eae1fb5db0",
       "local": "zuankeba/7082336.html",
-      "last_check": "2026-09-24T09:49:18+0000"
+      "last_check": "2026-11-28T22:55:07+0000"
     },
     "/xinzuanba/7081993.html": {
-      "hash": "25418e0be25fd505321a103996801be40a938baf0e3aab01cfed96988a0ec7da",
+      "hash": "20aa5894fdd8d38adde7ff5200dcadfb447abf596dd62518ea67ee9971bc26e2",
       "local": "xinzuanba/7081993.html",
-      "last_check": "2026-09-24T09:49:22+0000"
+      "last_check": "2026-11-28T22:55:11+0000"
     },
     "/huluxia/7082881.html": {
-      "hash": "770b5b95e4273405f5290e75450c44b5a0d3057853364b2b9390958af90b5293",
+      "hash": "13cadc7543a8387fb86debff34b0584f1068e7531465ee94757572d944280f3a",
       "local": "huluxia/7082881.html",
-      "last_check": "2026-09-24T09:49:27+0000"
+      "last_check": "2026-11-28T22:55:15+0000"
     },
     "/xiaodigu/7082215.html": {
-      "hash": "d99f3e48f2a5d00c0262d8018f26f70d4a6b6f4890d109f96867e8647cfc8a32",
+      "hash": "bafeee2b342a2b9eb3901eb08effe4ce3fa9ea4c980febf3306692900450ec93",
       "local": "xiaodigu/7082215.html",
-      "last_check": "2026-09-24T09:49:30+0000"
+      "last_check": "2026-11-28T22:55:19+0000"
     },
     "/zuankeba/7082357.html": {
       "hash": "1f9d1736458ec509e1d12c360dff8980ab550a988377a461934a39d36ca7f175",
@@ -260114,6 +260115,216 @@
       "hash": "9265063a48ab91f55aa34db43baad14440103429a8df9e53b5625b36ce2ffb7a",
       "local": "zuankeba/7599557.html",
       "last_check": "2026-11-28T14:05:17+0000"
+    },
+    "/zuankeba/7599665.html": {
+      "hash": "71281280f3965664d36c5d146b1bcc6a1c26f2cea9546b6370fe64e41f6c36db",
+      "local": "zuankeba/7599665.html",
+      "last_check": "2026-11-28T22:47:34+0000"
+    },
+    "/xiaodigu/7599664.html": {
+      "hash": "710d3654f9c9edeab4a609fdfffa8caf26bb27806e7fcc8044c894ae10c06c21",
+      "local": "xiaodigu/7599664.html",
+      "last_check": "2026-11-28T22:47:39+0000"
+    },
+    "/huluxia/7599743.html": {
+      "hash": "5cb25ef3881e24f7af77ed57959d5b4f71ee3c608fa61d56f301727d7ac1db8f",
+      "local": "huluxia/7599743.html",
+      "last_check": "2026-11-28T22:47:43+0000"
+    },
+    "/zuankeba/7599723.html": {
+      "hash": "c77a52a23bc0b8f979e6374ed044cce49c5c1ecef3026044a99a23415e36cbc6",
+      "local": "zuankeba/7599723.html",
+      "last_check": "2026-11-28T22:47:47+0000"
+    },
+    "/xiaodigu/7599693.html": {
+      "hash": "3d1265589fa69f19fff58b97995934f1d08d1878b515131af383b489fab4e0bc",
+      "local": "xiaodigu/7599693.html",
+      "last_check": "2026-11-28T22:47:51+0000"
+    },
+    "/zuankeba/7599867.html": {
+      "hash": "f9f67a37890585df231ada8d08297d7e647acc26f664134cdf35de742e5ad517",
+      "local": "zuankeba/7599867.html",
+      "last_check": "2026-11-28T22:47:55+0000"
+    },
+    "/xiaodigu/7599902.html": {
+      "hash": "228975477c31f25a4b78c6cd7e4afc53cb5967ad02003be89bbd3322c1aea547",
+      "local": "xiaodigu/7599902.html",
+      "last_check": "2026-11-28T22:47:59+0000"
+    },
+    "/zuankeba/7599925.html": {
+      "hash": "6e3db3f337e9da5a337abe6ffb0f3b08f206fd7fd232d1c9890644ba4443715b",
+      "local": "zuankeba/7599925.html",
+      "last_check": "2026-11-28T22:48:03+0000"
+    },
+    "/xiaodigu/7599904.html": {
+      "hash": "c8828a7cf9fd7e29956b620dfc7ca9aa75749162d53ea25e23194e7147a42927",
+      "local": "xiaodigu/7599904.html",
+      "last_check": "2026-11-28T22:48:07+0000"
+    },
+    "/zuankeba/7599987.html": {
+      "hash": "bf96765f5ddbd635ce5b2a76d8bd88308bc4a1dcf8927a1c7288eb08bdfa9979",
+      "local": "zuankeba/7599987.html",
+      "last_check": "2026-11-28T22:48:11+0000"
+    },
+    "/xiaodigu/7599984.html": {
+      "hash": "174ce622a560943fddd8bca20a5100fb55a6793150b1d51946bd62d48f6f224c",
+      "local": "xiaodigu/7599984.html",
+      "last_check": "2026-11-28T22:48:15+0000"
+    },
+    "/zuankeba/7600019.html": {
+      "hash": "1bbc06a624974c32bba8bd2b5da234972ab8462d6e077d9e2961c4922b064db9",
+      "local": "zuankeba/7600019.html",
+      "last_check": "2026-11-28T22:48:19+0000"
+    },
+    "/xiaodigu/7600293.html": {
+      "hash": "2d7e1741f00875b2ed906ddcded91e776f077004ac722862f99cb388f48105e4",
+      "local": "xiaodigu/7600293.html",
+      "last_check": "2026-11-28T22:48:23+0000"
+    },
+    "/zuankeba/7600225.html": {
+      "hash": "4c63eb3966c41e9f589d1490dad16d8d74348e2ee0cb08ddde72d4dfbd02ddd4",
+      "local": "zuankeba/7600225.html",
+      "last_check": "2026-11-28T22:48:27+0000"
+    },
+    "/xiaodigu/7600346.html": {
+      "hash": "0ebce7f3a9f8d9e8b7d14186b089c16848ca30ea9d9074d1706c8cdcc611a9e2",
+      "local": "xiaodigu/7600346.html",
+      "last_check": "2026-11-28T22:48:31+0000"
+    },
+    "/zuankeba/7600297.html": {
+      "hash": "b0a23090c03913b137729269f387c2ca0d1249272c1850fe78b2ae47d92a2df8",
+      "local": "zuankeba/7600297.html",
+      "last_check": "2026-11-28T22:48:35+0000"
+    },
+    "/xiaodigu/7600393.html": {
+      "hash": "86b6c6ce567becc0dfe829b364ef064cf1f87387e8146f1aba86b9d1d0bf4a95",
+      "local": "xiaodigu/7600393.html",
+      "last_check": "2026-11-28T22:48:39+0000"
+    },
+    "/zuankeba/7600312.html": {
+      "hash": "2c961f760f0b8aaf403347085f126fd3b007f55983a6cf402f21d080815cc680",
+      "local": "zuankeba/7600312.html",
+      "last_check": "2026-11-28T22:48:43+0000"
+    },
+    "/xiaodigu/7600417.html": {
+      "hash": "6c2692daad96f9a7c5dd65724e216897ede06a4781d120dde2bf6d720a62de5b",
+      "local": "xiaodigu/7600417.html",
+      "last_check": "2026-11-28T22:48:47+0000"
+    },
+    "/zuankeba/7600342.html": {
+      "hash": "04658e22d01bd6cd70ed5d3f33f088d48a17774255991bb3dad4ab50e8949a15",
+      "local": "zuankeba/7600342.html",
+      "last_check": "2026-11-28T22:48:51+0000"
+    },
+    "/xiaodigu/7600467.html": {
+      "hash": "4976d44fac503d9bd2888107c492c640234a45be10fb669dfa223162c3247016",
+      "local": "xiaodigu/7600467.html",
+      "last_check": "2026-11-28T22:48:55+0000"
+    },
+    "/zuankeba/7600374.html": {
+      "hash": "af857d2a0de3edbc06b36898b173101321609f764afd857a6d6a14c2f5277070",
+      "local": "zuankeba/7600374.html",
+      "last_check": "2026-11-28T22:49:00+0000"
+    },
+    "/xiaodigu/7600602.html": {
+      "hash": "459c5c65a810edf609799b46bf6a23aff09ef127ee99223faca96a64351ff9f8",
+      "local": "xiaodigu/7600602.html",
+      "last_check": "2026-11-28T22:49:03+0000"
+    },
+    "/zuankeba/7600591.html": {
+      "hash": "5be7f57de70cd61e317e43ba935f3d0e42509078cf8eb94ad4f89e181e82b4ee",
+      "local": "zuankeba/7600591.html",
+      "last_check": "2026-11-28T22:49:07+0000"
+    },
+    "/xiaodigu/7600693.html": {
+      "hash": "8f318a0ff693ca6f2f967a7cd3c8b897c7a351d9b551d2b06a6121bc8a326eec",
+      "local": "xiaodigu/7600693.html",
+      "last_check": "2026-11-28T22:49:11+0000"
+    },
+    "/zuankeba/7600623.html": {
+      "hash": "a5eaefb539f5a247e2879af57bb1734d854f63a01f10534c505e2d1e66db4b94",
+      "local": "zuankeba/7600623.html",
+      "last_check": "2026-11-28T22:49:15+0000"
+    },
+    "/xiaodigu/7600745.html": {
+      "hash": "3a07d5152115bfbd3310be5af047d1a5077a531f61c14e028f48121ce864d911",
+      "local": "xiaodigu/7600745.html",
+      "last_check": "2026-11-28T22:49:19+0000"
+    },
+    "/zuankeba/7600659.html": {
+      "hash": "161e83c201b8ab2131b0c7ec28dfa2652719000cbaca9e46caaeb7f219e2a713",
+      "local": "zuankeba/7600659.html",
+      "last_check": "2026-11-28T22:49:23+0000"
+    },
+    "/xinzuanba/7599917.html": {
+      "hash": "14c3d943cf2f839601ae51bc105f335ef5cccf583db8c6521ff85c4e558eec67",
+      "local": "xinzuanba/7599917.html",
+      "last_check": "2026-11-28T22:49:27+0000"
+    },
+    "/xiaodigu/7600762.html": {
+      "hash": "029474ec0042bab34e88a19e0eab2793849a4df693e6c81a9b5de66208b595db",
+      "local": "xiaodigu/7600762.html",
+      "last_check": "2026-11-28T22:49:31+0000"
+    },
+    "/zuankeba/7600712.html": {
+      "hash": "b24bd151f10189f168831de1eee97ed498ea046f5975e4a4788349e592b157b1",
+      "local": "zuankeba/7600712.html",
+      "last_check": "2026-11-28T22:49:35+0000"
+    },
+    "/xinzuanba/7600295.html": {
+      "hash": "b33ab32ef98353b9835d542660bcc31615b3b02513940bf44c8d7c300320ae9f",
+      "local": "xinzuanba/7600295.html",
+      "last_check": "2026-11-28T22:49:39+0000"
+    },
+    "/zuankeba/7600719.html": {
+      "hash": "9cebe98e47820ed695a75955ac40023a311397e2fce3a4242dd8946f13e2f266",
+      "local": "zuankeba/7600719.html",
+      "last_check": "2026-11-28T22:49:43+0000"
+    },
+    "/xinzuanba/7600304.html": {
+      "hash": "c078f74a5c90fa6d71584b0e25a5f366ac38b89de698f2f70d8403ea8509da3f",
+      "local": "xinzuanba/7600304.html",
+      "last_check": "2026-11-28T22:49:47+0000"
+    },
+    "/zuankeba/7600722.html": {
+      "hash": "7d4b546bca681280ed6ccf37723840882be19e811fcee772c83296c167c5bb35",
+      "local": "zuankeba/7600722.html",
+      "last_check": "2026-11-28T22:49:51+0000"
+    },
+    "/xinzuanba/7600322.html": {
+      "hash": "3e7d2027a08acbf444a402886ac34c7448ec22d24d5fcd6512c8c875adc16b1d",
+      "local": "xinzuanba/7600322.html",
+      "last_check": "2026-11-28T22:49:55+0000"
+    },
+    "/zuankeba/7600724.html": {
+      "hash": "2e0c85086ac1fa74a32108baf64898b2b02545efea120a0e9f1c7d1ca168d40b",
+      "local": "zuankeba/7600724.html",
+      "last_check": "2026-11-28T22:49:59+0000"
+    },
+    "/xinzuanba/7600548.html": {
+      "hash": "1810ef1f9db7f94dc837606b2d95a4ad9e99d9c1c7adc191cbd8bfe5554b368f",
+      "local": "xinzuanba/7600548.html",
+      "last_check": "2026-11-28T22:50:03+0000"
+    },
+    "/zuankeba/7600725.html": {
+      "hash": "d126f21a177f6366d85b6790367715960d13e8e997ac7710a7b94309a8629ca3",
+      "local": "zuankeba/7600725.html",
+      "last_check": "2026-11-28T22:50:07+0000"
+    },
+    "/xinzuanba/7600718.html": {
+      "hash": "76a0521ab747631fb109ba08974d512622c6659cb0986f536c6ce9dd3aa7d699",
+      "local": "xinzuanba/7600718.html",
+      "last_check": "2026-11-28T22:50:11+0000"
+    },
+    "/zuankeba/7600748.html": {
+      "hash": "92ced87b3c276edccbcc86683eca5e1b1d18c07c794ba878cd4f2f4ccc4b2809",
+      "local": "zuankeba/7600748.html",
+      "last_check": "2026-11-28T22:50:15+0000"
+    },
+    "/xinzuanba/7600764.html": {
+      "hash": "28e6e3ceac8cc8a0f52271454303e6d1c85fb1748ff86f8403bd0b0a33fdef8a",
+      "local": "xinzuanba/7600764.html",
+      "last_check": "2026-11-28T22:50:19+0000"
     }
   },
   "dead": {
@@ -401512,6 +401723,48 @@
       "fails": 1,
       "ts": 1795874768,
       "permanent": true
+    },
+    "/xinzuanba/319009.html": {
+      "reason": "HTTP 404",
+      "fails": 1,
+      "ts": 1795906220,
+      "permanent": true
+    },
+    "/xinzuanba/319013.html": {
+      "reason": "HTTP 404",
+      "fails": 1,
+      "ts": 1795906220,
+      "permanent": true
+    },
+    "/xinzuanba/319015.html": {
+      "reason": "HTTP 404",
+      "fails": 1,
+      "ts": 1795906221,
+      "permanent": true
+    },
+    "/xinzuanba/319017.html": {
+      "reason": "HTTP 404",
+      "fails": 1,
+      "ts": 1795906221,
+      "permanent": true
+    },
+    "/xinzuanba/319019.html": {
+      "reason": "HTTP 404",
+      "fails": 1,
+      "ts": 1795906221,
+      "permanent": true
+    },
+    "/xinzuanba/319020.html": {
+      "reason": "HTTP 404",
+      "fails": 1,
+      "ts": 1795906222,
+      "permanent": true
+    },
+    "/xinzuanba/319023.html": {
+      "reason": "HTTP 404",
+      "fails": 1,
+      "ts": 1795906222,
+      "permanent": true
     }
   },
   "dead_assets": {
@@ -401676,616 +401929,235 @@
       "ts": 1792835797
     }
   },
-  "recheck_idx": 33200,
+  "recheck_idx": 33400,
   "completed_at": "2026-09-05T05:12:11+0000",
   "backfill_complete": true,
   "backfill_completed_at": "2026-09-05T05:12:11+0000",
   "stats": {
     "pages": 251,
-    "articles": 51155,
-    "rechecks": 19471,
-    "updated": 17556
+    "articles": 51197,
+    "rechecks": 19543,
+    "updated": 17629
   },
   "versions": {
-    "/xiaodigu/7075862.html": [
-      "20261128T140521"
+    "/xiaodigu/7081183.html": [
+      "20261128T225026"
     ],
-    "/huluxia/7078140.html": [
-      "20261128T140526"
+    "/zuankeba/7081318.html": [
+      "20261128T225030"
     ],
-    "/zuankeba/7075680.html": [
-      "20261128T140531"
+    "/xiaodigu/7081228.html": [
+      "20261128T225034"
     ],
-    "/xiaodigu/7075889.html": [
-      "20261128T140535"
+    "/zuankeba/7081451.html": [
+      "20261128T225037"
     ],
-    "/huluxia/7078152.html": [
-      "20261128T140539"
+    "/xiaodigu/7081251.html": [
+      "20261128T225042"
     ],
-    "/zuankeba/7075688.html": [
-      "20261128T140544"
+    "/zuankeba/7081527.html": [
+      "20261128T225046"
     ],
-    "/xiaodigu/7075905.html": [
-      "20261128T140549"
+    "/xinzuanba/7079687.html": [
+      "20261128T225051"
     ],
-    "/huluxia/7078158.html": [
-      "20261128T140555"
+    "/xiaodigu/7081357.html": [
+      "20261128T225055"
     ],
-    "/zuankeba/7075722.html": [
-      "20261128T140602"
+    "/zuankeba/7081533.html": [
+      "20261128T225059"
     ],
-    "/xiaodigu/7075921.html": [
-      "20261128T140607"
+    "/xinzuanba/7080651.html": [
+      "20261128T225104"
     ],
-    "/zuankeba/7075723.html": [
-      "20261128T140612"
+    "/xiaodigu/7081377.html": [
+      "20261128T225107"
     ],
-    "/xiaodigu/7075990.html": [
-      "20261128T140618"
+    "/zuankeba/7081541.html": [
+      "20261128T225111"
     ],
-    "/huluxia/7078931.html": [
-      "20261128T140623"
+    "/xinzuanba/7081520.html": [
+      "20261128T225116"
     ],
-    "/zuankeba/7075727.html": [
-      "20261128T140627"
+    "/xiaodigu/7081402.html": [
+      "20261128T225119"
     ],
-    "/xiaodigu/7075995.html": [
-      "20261128T140633"
+    "/zuankeba/7081547.html": [
+      "20261128T225123"
     ],
-    "/huluxia/7078936.html": [
-      "20261128T140638"
+    "/xinzuanba/7081565.html": [
+      "20261128T225127"
     ],
-    "/zuankeba/7075731.html": [
-      "20261128T140643"
+    "/xiaodigu/7081454.html": [
+      "20261128T225131"
     ],
-    "/xiaodigu/7076102.html": [
-      "20261128T140647"
+    "/zuankeba/7081571.html": [
+      "20261128T225135"
     ],
-    "/huluxia/7078949.html": [
-      "20261128T140652"
+    "/xinzuanba/7081738.html": [
+      "20261128T225139"
     ],
-    "/zuankeba/7075747.html": [
-      "20261128T140657"
+    "/xiaodigu/7081470.html": [
+      "20261128T225143"
     ],
-    "/xiaodigu/7076127.html": [
-      "20261128T140701"
+    "/zuankeba/7081595.html": [
+      "20261128T225146"
     ],
-    "/huluxia/7078968.html": [
-      "20261128T140715"
+    "/xinzuanba/7081818.html": [
+      "20261128T225151"
     ],
-    "/zuankeba/7075834.html": [
-      "20261128T140721"
+    "/xiaodigu/7081530.html": [
+      "20261128T225154"
     ],
-    "/xinzuanba/7075633.html": [
-      "20261128T140726"
+    "/zuankeba/7081690.html": [
+      "20261128T225159"
     ],
-    "/xiaodigu/7076132.html": [
-      "20261128T140731"
+    "/xinzuanba/7081854.html": [
+      "20261128T225203"
     ],
-    "/huluxia/7078981.html": [
-      "20261128T140738"
+    "/xiaodigu/7081584.html": [
+      "20261128T225207"
     ],
-    "/zuankeba/7075851.html": [
-      "20261128T140742"
+    "/zuankeba/7081752.html": [
+      "20261128T225211"
     ],
-    "/xinzuanba/7075940.html": [
-      "20261128T140747"
+    "/xiaodigu/7081590.html": [
+      "20261128T225215"
     ],
-    "/xiaodigu/7076136.html": [
-      "20261128T140753"
+    "/zuankeba/7081856.html": [
+      "20261128T225219"
     ],
-    "/zuankeba/7075855.html": [
-      "20261128T140803"
+    "/xiaodigu/7081631.html": [
+      "20261128T225223"
     ],
-    "/xinzuanba/7075942.html": [
-      "20261128T140808"
+    "/zuankeba/7081878.html": [
+      "20261128T225227"
     ],
-    "/xiaodigu/7076155.html": [
-      "20261128T140813"
+    "/xiaodigu/7081674.html": [
+      "20261128T225232"
     ],
-    "/zuankeba/7075872.html": [
-      "20261128T140819"
+    "/zuankeba/7081902.html": [
+      "20261128T225236"
     ],
-    "/xinzuanba/7076117.html": [
-      "20261128T140823"
+    "/xiaodigu/7081693.html": [
+      "20261128T225240"
     ],
-    "/xiaodigu/7076156.html": [
-      "20261128T140828"
+    "/xiaodigu/7081694.html": [
+      "20261128T225243"
     ],
-    "/zuankeba/7075918.html": [
-      "20261128T140833"
+    "/xiaodigu/7081704.html": [
+      "20261128T225247"
     ],
-    "/xinzuanba/7076122.html": [
-      "20261128T140837"
+    "/xiaodigu/7081750.html": [
+      "20261128T225251"
     ],
-    "/xiaodigu/7076158.html": [
-      "20261128T140842"
+    "/xiaodigu/7081824.html": [
+      "20261128T225255"
     ],
-    "/zuankeba/7076110.html": [
-      "20261128T140848"
+    "/xiaodigu/7081827.html": [
+      "20261128T225259"
     ],
-    "/xinzuanba/7076126.html": [
-      "20261128T140852"
+    "/xiaodigu/7081896.html": [
+      "20261128T225303"
     ],
-    "/xiaodigu/7076204.html": [
-      "20261128T140857"
+    "/xiaodigu/7081917.html": [
+      "20261128T225307"
     ],
-    "/zuankeba/7076146.html": [
-      "20261128T140901"
+    "/xiaodigu/7081920.html": [
+      "20261128T225311"
     ],
-    "/xinzuanba/7076130.html": [
-      "20261128T140907"
+    "/xiaodigu/7081943.html": [
+      "20261128T225315"
     ],
-    "/xiaodigu/7076253.html": [
-      "20261128T140912"
+    "/xiaodigu/7081960.html": [
+      "20261128T225319"
     ],
-    "/zuankeba/7076198.html": [
-      "20261128T140918"
+    "/zuankeba/7081990.html": [
+      "20261128T225323"
     ],
-    "/xinzuanba/7076316.html": [
-      "20261128T140922"
+    "/xiaodao/7084692.html": [
+      "20261128T225327"
     ],
-    "/xiaodigu/7076301.html": [
-      "20261128T140927"
+    "/huluxia/7082818.html": [
+      "20261128T225331"
     ],
-    "/zuankeba/7076260.html": [
-      "20261128T140932"
+    "/xiaodigu/7082000.html": [
+      "20261128T225335"
     ],
-    "/xinzuanba/7076456.html": [
-      "20261128T140937"
+    "/zuankeba/7082063.html": [
+      "20261128T225339"
     ],
-    "/xiaodigu/7076396.html": [
-      "20261128T140942"
+    "/xiaodao/7084695.html": [
+      "20261128T225344"
     ],
-    "/zuankeba/7076265.html": [
-      "20261128T140947"
+    "/huluxia/7082824.html": [
+      "20261128T225348"
     ],
-    "/xinzuanba/7076491.html": [
-      "20261128T140952"
+    "/xiaodigu/7082029.html": [
+      "20261128T225352"
     ],
-    "/xiaodigu/7076443.html": [
-      "20261128T140956"
+    "/zuankeba/7082102.html": [
+      "20261128T225356"
     ],
-    "/zuankeba/7076332.html": [
-      "20261128T141001"
+    "/xiaodao/7084701.html": [
+      "20261128T225400"
     ],
-    "/xinzuanba/7076571.html": [
-      "20261128T141008"
+    "/huluxia/7082837.html": [
+      "20261128T225404"
     ],
-    "/xiaodigu/7076467.html": [
-      "20261128T141012"
+    "/xiaodigu/7082030.html": [
+      "20261128T225409"
     ],
-    "/zuankeba/7076414.html": [
-      "20261128T141017"
+    "/zuankeba/7082193.html": [
+      "20261128T225413"
     ],
-    "/xinzuanba/7076767.html": [
-      "20261128T141021"
+    "/xiaodao/7085226.html": [
+      "20261128T225417"
     ],
-    "/xiaodigu/7076548.html": [
-      "20261128T141026"
+    "/huluxia/7082844.html": [
+      "20261128T225421"
     ],
-    "/zuankeba/7076507.html": [
-      "20261128T141032"
+    "/xiaodigu/7082035.html": [
+      "20261128T225425"
     ],
-    "/xinzuanba/7076795.html": [
-      "20261128T141038"
+    "/zuankeba/7082256.html": [
+      "20261128T225429"
     ],
-    "/xiaodigu/7076595.html": [
-      "20261128T141043"
+    "/huluxia/7082860.html": [
+      "20261128T225434"
     ],
-    "/zuankeba/7076559.html": [
-      "20261128T141047"
+    "/xiaodigu/7082141.html": [
+      "20261128T225438"
     ],
-    "/xinzuanba/7076813.html": [
-      "20261128T141055"
+    "/zuankeba/7082297.html": [
+      "20261128T225442"
     ],
-    "/xiaodigu/7076635.html": [
-      "20261128T141100"
+    "/huluxia/7082866.html": [
+      "20261128T225446"
     ],
-    "/zuankeba/7076569.html": [
-      "20261128T141107"
+    "/xiaodigu/7082154.html": [
+      "20261128T225450"
     ],
-    "/xinzuanba/7076826.html": [
-      "20261128T141116"
+    "/zuankeba/7082310.html": [
+      "20261128T225454"
     ],
-    "/xiaodigu/7076650.html": [
-      "20261128T141122"
+    "/huluxia/7082871.html": [
+      "20261128T225459"
     ],
-    "/zuankeba/7076599.html": [
-      "20261128T141128"
+    "/xiaodigu/7082171.html": [
+      "20261128T225503"
     ],
-    "/xinzuanba/7076855.html": [
-      "20261128T141135"
+    "/zuankeba/7082336.html": [
+      "20261128T225507"
     ],
-    "/xiaodigu/7076718.html": [
-      "20261128T141141"
+    "/xinzuanba/7081993.html": [
+      "20261128T225511"
     ],
-    "/zuankeba/7076626.html": [
-      "20261128T141146"
+    "/huluxia/7082881.html": [
+      "20261128T225515"
     ],
-    "/xinzuanba/7077876.html": [
-      "20261128T141152"
-    ],
-    "/xiaodigu/7076990.html": [
-      "20261128T141158"
-    ],
-    "/zuankeba/7076693.html": [
-      "20261128T141202"
-    ],
-    "/xinzuanba/7078538.html": [
-      "20261128T141207"
-    ],
-    "/xiaodigu/7076998.html": [
-      "20261128T141213"
-    ],
-    "/zuankeba/7076722.html": [
-      "20261128T141218"
-    ],
-    "/xinzuanba/7078763.html": [
-      "20261128T141224"
-    ],
-    "/xiaodigu/7077109.html": [
-      "20261128T141228"
-    ],
-    "/zuankeba/7076724.html": [
-      "20261128T141233"
-    ],
-    "/xinzuanba/7078768.html": [
-      "20261128T141237"
-    ],
-    "/xiaodigu/7077226.html": [
-      "20261128T141243"
-    ],
-    "/zuankeba/7076766.html": [
-      "20261128T141247"
-    ],
-    "/xinzuanba/7078946.html": [
-      "20261128T141253"
-    ],
-    "/xiaodigu/7077378.html": [
-      "20261128T141258"
-    ],
-    "/zuankeba/7076814.html": [
-      "20261128T141303"
-    ],
-    "/xinzuanba/7079162.html": [
-      "20261128T141307"
-    ],
-    "/xiaodigu/7077392.html": [
-      "20261128T141312"
-    ],
-    "/zuankeba/7076815.html": [
-      "20261128T141317"
-    ],
-    "/xiaodigu/7077394.html": [
-      "20261128T141322"
-    ],
-    "/zuankeba/7076854.html": [
-      "20261128T141327"
-    ],
-    "/xiaodigu/7077437.html": [
-      "20261128T141332"
-    ],
-    "/zuankeba/7076915.html": [
-      "20261128T141336"
-    ],
-    "/xiaodigu/7077474.html": [
-      "20261128T141341"
-    ],
-    "/zuankeba/7076928.html": [
-      "20261128T141347"
-    ],
-    "/xiaodigu/7077545.html": [
-      "20261128T141352"
-    ],
-    "/zuankeba/7077136.html": [
-      "20261128T141357"
-    ],
-    "/xiaodigu/7077722.html": [
-      "20261128T141402"
-    ],
-    "/zuankeba/7077158.html": [
-      "20261128T141408"
-    ],
-    "/xiaodigu/7077778.html": [
-      "20261128T141413"
-    ],
-    "/zuankeba/7077196.html": [
-      "20261128T141417"
-    ],
-    "/xiaodigu/7077893.html": [
-      "20261128T141422"
-    ],
-    "/zuankeba/7077239.html": [
-      "20261128T141427"
-    ],
-    "/xiaodigu/7077898.html": [
-      "20261128T141432"
-    ],
-    "/zuankeba/7077333.html": [
-      "20261128T141438"
-    ],
-    "/xiaodigu/7077944.html": [
-      "20261128T141443"
-    ],
-    "/zuankeba/7077402.html": [
-      "20261128T141448"
-    ],
-    "/xiaodigu/7077948.html": [
-      "20261128T141452"
-    ],
-    "/zuankeba/7077570.html": [
-      "20261128T141459"
-    ],
-    "/xiaodigu/7077953.html": [
-      "20261128T141504"
-    ],
-    "/zuankeba/7077612.html": [
-      "20261128T141508"
-    ],
-    "/xiaodigu/7078004.html": [
-      "20261128T141514"
-    ],
-    "/zuankeba/7077753.html": [
-      "20261128T141519"
-    ],
-    "/xiaodigu/7078021.html": [
-      "20261128T141525"
-    ],
-    "/zuankeba/7077926.html": [
-      "20261128T141530"
-    ],
-    "/xiaodigu/7078111.html": [
-      "20261128T141538"
-    ],
-    "/zuankeba/7077959.html": [
-      "20261128T141544"
-    ],
-    "/xiaodigu/7078149.html": [
-      "20261128T141549"
-    ],
-    "/zuankeba/7077960.html": [
-      "20261128T141554"
-    ],
-    "/xiaodigu/7078316.html": [
-      "20261128T141559"
-    ],
-    "/zuankeba/7077967.html": [
-      "20261128T141605"
-    ],
-    "/xiaodigu/7078340.html": [
-      "20261128T141609"
-    ],
-    "/zuankeba/7077969.html": [
-      "20261128T141615"
-    ],
-    "/xiaodigu/7078362.html": [
-      "20261128T141620"
-    ],
-    "/zuankeba/7078087.html": [
-      "20261128T141625"
-    ],
-    "/xiaodigu/7078371.html": [
-      "20261128T141631"
-    ],
-    "/zuankeba/7078143.html": [
-      "20261128T141636"
-    ],
-    "/xiaodigu/7078481.html": [
-      "20261128T141644"
-    ],
-    "/zuankeba/7078234.html": [
-      "20261128T141649"
-    ],
-    "/xiaodigu/7078511.html": [
-      "20261128T141654"
-    ],
-    "/zuankeba/7078252.html": [
-      "20261128T141658"
-    ],
-    "/xiaodigu/7078595.html": [
-      "20261128T141702"
-    ],
-    "/zuankeba/7078264.html": [
-      "20261128T141706"
-    ],
-    "/xiaodigu/7078645.html": [
-      "20261128T141710"
-    ],
-    "/zuankeba/7078388.html": [
-      "20261128T141715"
-    ],
-    "/xiaodigu/7078655.html": [
-      "20261128T141719"
-    ],
-    "/zuankeba/7078395.html": [
-      "20261128T141723"
-    ],
-    "/xiaodigu/7078672.html": [
-      "20261128T141728"
-    ],
-    "/zuankeba/7078444.html": [
-      "20261128T141734"
-    ],
-    "/xiaodigu/7078678.html": [
-      "20261128T141739"
-    ],
-    "/zuankeba/7078491.html": [
-      "20261128T141744"
-    ],
-    "/xiaodigu/7078679.html": [
-      "20261128T141748"
-    ],
-    "/zuankeba/7078519.html": [
-      "20261128T141753"
-    ],
-    "/xiaodigu/7078717.html": [
-      "20261128T141758"
-    ],
-    "/zuankeba/7078617.html": [
-      "20261128T141803"
-    ],
-    "/xiaodigu/7078759.html": [
-      "20261128T141807"
-    ],
-    "/zuankeba/7078769.html": [
-      "20261128T141812"
-    ],
-    "/xiaodigu/7078780.html": [
-      "20261128T141817"
-    ],
-    "/zuankeba/7078844.html": [
-      "20261128T141821"
-    ],
-    "/xiaodigu/7078873.html": [
-      "20261128T141826"
-    ],
-    "/zuankeba/7078898.html": [
-      "20261128T141831"
-    ],
-    "/xiaodigu/7079176.html": [
-      "20261128T141835"
-    ],
-    "/zuankeba/7078990.html": [
-      "20261128T141840"
-    ],
-    "/xiaodigu/7079184.html": [
-      "20261128T141845"
-    ],
-    "/zuankeba/7079089.html": [
-      "20261128T141849"
-    ],
-    "/zuankeba/7079177.html": [
-      "20261128T141853"
-    ],
-    "/zuankeba/7079179.html": [
-      "20261128T141858"
-    ],
-    "/zuankeba/7079209.html": [
-      "20261128T141903"
-    ],
-    "/xiaodigu/7079352.html": [
-      "20261128T141908"
-    ],
-    "/zuankeba/7079548.html": [
-      "20261128T141912"
-    ],
-    "/xiaodigu/7079514.html": [
-      "20261128T141916"
-    ],
-    "/zuankeba/7079770.html": [
-      "20261128T141922"
-    ],
-    "/xiaodigu/7079871.html": [
-      "20261128T141926"
-    ],
-    "/zuankeba/7079803.html": [
-      "20261128T141931"
-    ],
-    "/xiaodigu/7079995.html": [
-      "20261128T141935"
-    ],
-    "/zuankeba/7080193.html": [
-      "20261128T141940"
-    ],
-    "/xiaodigu/7080103.html": [
-      "20261128T141944"
-    ],
-    "/zuankeba/7080314.html": [
-      "20261128T141949"
-    ],
-    "/xiaodigu/7080120.html": [
-      "20261128T141954"
-    ],
-    "/zuankeba/7080323.html": [
-      "20261128T141959"
-    ],
-    "/xiaodigu/7080146.html": [
-      "20261128T142004"
-    ],
-    "/zuankeba/7080350.html": [
-      "20261128T142008"
-    ],
-    "/xiaodigu/7080147.html": [
-      "20261128T142013"
-    ],
-    "/zuankeba/7080427.html": [
-      "20261128T142017"
-    ],
-    "/xiaodigu/7080297.html": [
-      "20261128T142022"
-    ],
-    "/zuankeba/7080428.html": [
-      "20261128T142027"
-    ],
-    "/xiaodigu/7080335.html": [
-      "20261128T142031"
-    ],
-    "/zuankeba/7080468.html": [
-      "20261128T142036"
-    ],
-    "/xiaodigu/7080383.html": [
-      "20261128T142043"
-    ],
-    "/zuankeba/7080501.html": [
-      "20261128T142049"
-    ],
-    "/xiaodigu/7080396.html": [
-      "20261128T142055"
-    ],
-    "/zuankeba/7080718.html": [
-      "20261128T142102"
-    ],
-    "/xiaodigu/7080399.html": [
-      "20261128T142108"
-    ],
-    "/zuankeba/7080723.html": [
-      "20261128T142112"
-    ],
-    "/xiaodigu/7080446.html": [
-      "20261128T142118"
-    ],
-    "/zuankeba/7080838.html": [
-      "20261128T142123"
-    ],
-    "/xiaodigu/7080586.html": [
-      "20261128T142128"
-    ],
-    "/zuankeba/7080969.html": [
-      "20261128T142133"
-    ],
-    "/xiaodigu/7080660.html": [
-      "20261128T142137"
-    ],
-    "/zuankeba/7081084.html": [
-      "20261128T142142"
-    ],
-    "/xiaodigu/7080892.html": [
-      "20261128T142147"
-    ],
-    "/zuankeba/7081085.html": [
-      "20261128T142152"
-    ],
-    "/xiaodigu/7081015.html": [
-      "20261128T142159"
-    ],
-    "/zuankeba/7081175.html": [
-      "20261128T142204"
-    ],
-    "/xiaodigu/7081143.html": [
-      "20261128T142210"
-    ],
-    "/zuankeba/7081253.html": [
-      "20261128T142215"
-    ],
-    "/xiaodigu/7081179.html": [
-      "20261128T142219"
-    ],
-    "/zuankeba/7081254.html": [
-      "20261128T142225"
+    "/xiaodigu/7082215.html": [
+      "20261128T225519"
     ]
-  },
-  "tombstones": {
-    "/huluxia/7078925.html": "xianbao/archive/huluxia/7078925/dead.html"
   }
 }
