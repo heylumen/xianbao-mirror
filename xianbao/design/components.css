@@ -1,0 +1,889 @@
+@charset "utf-8";
+/* ============================================================
+   线报酷 · 统一组件层 v1.1（2026-10-04 初版 / 2026-11-25 增补）
+   依赖：/design/tokens.css（必须先加载）。框架无关，前台 / 用户中心通用，
+   用于：新视图、JS 注入 DOM、弹层内容、跨端复用的界面块。
+   命名：c- 前缀（component），避免与现役 .card/.btn/.layui-* 冲突。
+   规则：禁止裸色值，一律 var(--token)；状态类用 .on / .fresh 等布尔语义。
+   与现役实现的同构对照见 交付文档.md §10 组件映射表。
+   20261125 增补（MW1-D）：§18 弹窗桌面档、§20 渠道/规则复合行 + 启停开关、
+   §21 单行指标条。全部只增不改，消费端见 /design/push-rows-20261125/。
+   ============================================================ */
+
+/* ---------- 1. 布局容器 ---------- */
+.c-container{max-width:var(--container);margin:0 auto;padding:0 24px}
+@media (max-width:768px){.c-container{padding:0 16px}}
+
+/* ---------- 2. 图标基座（内联 SVG 用） ---------- */
+.c-ic{width:16px;height:16px;flex:none;stroke:currentColor;stroke-width:1.75;fill:none;
+  stroke-linecap:round;stroke-linejoin:round}
+.c-ic-14{width:14px;height:14px}
+
+/* ---------- 3. 卡片：白面 + 细环（≙ 前台 .card / UC .layui-card） ---------- */
+.c-card{background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-ring-sm);
+  transition:box-shadow var(--dur) var(--ease)}
+.c-card-hover:hover{box-shadow:var(--shadow-ring-strong)}
+.c-card-hd{display:flex;align-items:center;gap:var(--sp-2);padding:14px 20px;border-bottom:1px solid var(--border)}
+.c-card-hd b,.c-card-hd h2,.c-card-hd h3{font-size:var(--fs-15);font-weight:var(--fw-600);color:var(--text);margin:0}
+.c-card-hd .sub{font-size:var(--fs-12);color:var(--text-3);margin:0}
+.c-card-hd .extra{margin-left:auto;display:flex;align-items:center;gap:4px}
+.c-card-bd{padding:20px}
+.c-card-bd.flush{padding:0}
+
+/* ---------- 4. 按钮 ---------- */
+.c-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 16px;
+  border-radius:var(--radius);font-size:13px;font-weight:var(--fw-500);white-space:nowrap;cursor:pointer;
+  border:0;background:none;font-family:inherit;text-decoration:none;
+  transition:background var(--dur-fast),color var(--dur-fast),box-shadow var(--dur-fast),transform .1s}
+.c-btn:active{transform:translateY(1px)}
+.c-btn:hover{text-decoration:none}
+.c-btn[disabled],.c-btn.disabled{opacity:.45;cursor:not-allowed;transform:none}
+.c-btn-primary{background:var(--primary);color:var(--on-primary)}
+.c-btn-primary:hover{background:var(--primary-hover);color:var(--on-primary)}
+.c-btn-outline{background:var(--surface);box-shadow:var(--shadow-ring-strong);color:var(--text-2)}
+.c-btn-outline:hover{color:var(--text);box-shadow:var(--shadow-ring-pop)}
+.c-btn-ghost{color:var(--text-2)}
+.c-btn-ghost:hover{background:var(--surface-2);color:var(--text)}
+.c-btn-danger{background:var(--surface);box-shadow:var(--shadow-ring-strong);color:var(--danger-text)}
+.c-btn-danger:hover{background:var(--danger-bg);color:var(--danger-text)}
+.c-btn-sm{height:30px;padding:0 10px;font-size:var(--fs-12);border-radius:7px}
+.c-btn-xs{height:26px;padding:0 9px;font-size:var(--fs-12);border-radius:var(--radius-sm)}
+/* 图标方块钮（32px，顶栏/工具行用） */
+.c-btn-icon{width:32px;height:32px;padding:0;display:grid;place-items:center;border-radius:var(--radius);color:var(--text-2)}
+.c-btn-icon:hover{background:var(--surface-2);color:var(--text)}
+
+/* ---------- 5. 输入（细环语言，边框 0） ---------- */
+.c-input{height:36px;padding:0 12px;border:0;border-radius:var(--radius);
+  background:var(--surface);box-shadow:var(--shadow-ring-strong);font-size:13px;color:var(--text);
+  font-family:inherit;transition:box-shadow var(--dur-fast);width:100%;box-sizing:border-box}
+.c-input::placeholder{color:var(--text-3)}
+.c-input:focus{outline:none;box-shadow:0 0 0 1px var(--focus-ring),0 0 0 4px var(--focus-halo)}
+textarea.c-input{height:auto;min-height:90px;padding:10px 12px;line-height:1.7;resize:vertical}
+/* 移动端 16px 输入防 iOS 聚焦缩放 */
+@media (max-width:768px){.c-input{font-size:16px}}
+
+/* ---------- 6. 徽章 / 圆点 ---------- */
+.c-badge{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px;
+  border-radius:var(--radius-pill);font-size:var(--fs-12);background:var(--surface-2);color:var(--text-2);white-space:nowrap}
+.c-badge .dot{width:6px;height:6px;border-radius:50%;flex:none}
+.c-badge .dot-success{background:var(--success)}
+.c-badge .dot-warning{background:var(--warning)}
+.c-badge .dot-danger{background:var(--danger)}
+.c-badge-solid{background:var(--primary);color:var(--on-primary);font-weight:var(--fw-500)}
+.c-badge-vip{height:18px;padding:0 7px;font-size:11px;background:var(--warning-bg);color:var(--warning-text)}
+.c-badge-cat{height:18px;padding:0 7px;font-size:11px;background:var(--surface-2);color:var(--text-2)}
+.c-badge-count{height:20px;padding:0 8px;font-size:var(--fs-12)}
+
+/* ---------- 7. 分段控件（灰轨道 + 激活白钮；≙ 前台 .rt-tabs / UC 侧栏 tab） ---------- */
+.c-seg{display:flex;gap:2px;padding:3px;background:var(--surface-2);border-radius:10px;
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.c-seg::-webkit-scrollbar{display:none}
+.c-seg-item{flex:1;display:grid;place-items:center;height:28px;padding:0 8px;border-radius:7px;
+  font-size:var(--fs-12);color:var(--text-2);cursor:pointer;white-space:nowrap;
+  transition:background var(--dur-fast),color var(--dur-fast),box-shadow var(--dur-fast)}
+.c-seg-item:hover{color:var(--text)}
+.c-seg-item.on{background:var(--surface);box-shadow:var(--shadow-ring-sm);color:var(--text);font-weight:var(--fw-500)}
+
+/* ---------- 8. 下划线页签（≙ UC layui-tab-brief） ---------- */
+.c-tabs{display:flex;gap:2px;border-bottom:1px solid var(--border)}
+.c-tab{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;font-size:13px;color:var(--text-2);
+  border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;transition:color var(--dur-fast)}
+.c-tab:hover{color:var(--text)}
+.c-tab.on{color:var(--text);font-weight:var(--fw-500);border-bottom-color:var(--primary)}
+
+/* ---------- 9. 线报/通用列表行（≙ 前台 .feed） ---------- */
+.c-feed{list-style:none;margin:0;padding:0}
+.c-feed li{display:flex;align-items:center;gap:12px;padding:11px 20px}
+.c-feed li+li{border-top:1px solid var(--border)}
+.c-feed li:hover{background:var(--surface-3)}
+.c-time{flex:none;font-size:12.5px;color:var(--text-3);white-space:nowrap}
+.c-time.fresh{padding:1px 8px;border-radius:var(--radius-pill);
+  background:var(--danger-bg);color:var(--danger-text);font-weight:var(--fw-500)}
+.c-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:var(--fs-14);font-weight:var(--fw-500);color:var(--text);text-decoration:none}
+.c-title:hover{color:var(--link-hover);text-decoration:underline;text-underline-offset:3px}
+/* 两行截断变体（侧栏关注列表用） */
+.c-title.clamp2{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.5}
+.c-meta{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-12);color:var(--text-3)}
+.c-top{flex:none;height:20px;padding:0 8px;border-radius:var(--radius-sm);background:var(--primary);color:var(--on-primary);
+  font-size:11px;font-weight:var(--fw-500);display:inline-flex;align-items:center}
+/* 排行榜序号 */
+.c-rk{flex:none;width:20px;height:20px;border-radius:var(--radius-sm);display:grid;place-items:center;
+  font-size:var(--fs-12);font-weight:var(--fw-500);background:var(--surface-2);color:var(--text-2)}
+.c-rk.r1,.c-rk.r2,.c-rk.r3{background:var(--primary);color:var(--on-primary)}
+@media (max-width:768px){.c-feed li{padding:11px 16px;gap:10px}.c-meta{display:none}}
+
+/* ---------- 10. 分页 / 加载更多 ---------- */
+.c-pager{display:flex;align-items:center;justify-content:center;gap:6px;padding:16px 20px;
+  border-top:1px solid var(--border);flex-wrap:wrap}
+.c-pg{min-width:32px;height:32px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;
+  border-radius:var(--radius);font-size:13px;color:var(--text-2);text-decoration:none;cursor:pointer;
+  transition:background var(--dur-fast),color var(--dur-fast)}
+.c-pg:hover{background:var(--surface-2);color:var(--text)}
+.c-pg.on{background:var(--primary);color:var(--on-primary);font-weight:var(--fw-500)}
+.c-pg-input{width:56px;height:32px;text-align:center;font-size:13px;border:0;border-radius:var(--radius);
+  background:var(--surface);box-shadow:var(--shadow-ring-strong);color:var(--text)}
+.c-pg-input:focus{outline:none;box-shadow:0 0 0 1px var(--focus-ring),0 0 0 4px var(--focus-halo)}
+.c-load-more{display:flex;justify-content:center;padding:16px 20px;border-top:1px solid var(--border)}
+
+/* ---------- 11. 面包屑 ---------- */
+.c-crumb{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--text-3);margin-bottom:14px}
+.c-crumb a{color:var(--text-2);text-decoration:none}
+.c-crumb a:hover{color:var(--link-hover)}
+.c-crumb .cur{color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:420px}
+
+/* ---------- 12. 空态（≙ 前台 .xb-empty 统一组件） ---------- */
+.c-empty{display:flex;flex-direction:column;align-items:center;gap:7px;padding:30px 16px;
+  text-align:center;color:var(--text-3)}
+.c-empty .c-ic{width:34px;height:34px;color:var(--border-strong);margin-bottom:2px}
+.c-empty b{font-size:13px;font-weight:var(--fw-500);color:var(--text-2);line-height:1.5}
+.c-empty p{margin:0;font-size:var(--fs-12);line-height:1.6}
+.c-empty p a{color:var(--text-2);text-decoration:underline;text-underline-offset:3px}
+.c-empty p a:hover{color:var(--link-hover)}
+
+/* ---------- 13. 提示条（≙ UC .uf-hint / .art-copyright 淡底信息块） ---------- */
+.c-note{margin-bottom:var(--sp-3);padding:var(--sp-2) var(--sp-3);background:var(--surface-2);
+  border-radius:var(--radius);font-size:var(--fs-12);line-height:1.9;word-break:break-all;color:var(--text-2)}
+.c-note b{font-weight:var(--fw-600)}
+
+/* ---------- 14. 标签 chips（≙ UC .uf-chips） ---------- */
+.c-chips{display:flex;flex-wrap:wrap}
+.c-chips a,.c-chips span{display:inline-block;padding:1px 8px;margin:2px 4px 2px 0;
+  border:1px solid var(--border);border-radius:var(--radius-pill);background:var(--surface);
+  font-size:var(--fs-12);color:var(--text-2);cursor:pointer;text-decoration:none;
+  transition:color var(--dur-fast),box-shadow var(--dur-fast)}
+.c-chips a:hover,.c-chips span:hover{color:var(--text);box-shadow:var(--shadow-ring)}
+.c-chips .on{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+
+/* ---------- 15. 键值行（UC 用户卡/明细同构） ---------- */
+.c-kv{display:flex;align-items:baseline;gap:var(--sp-3);padding:8px 0;font-size:var(--fs-13)}
+.c-kv+.c-kv{border-top:1px dashed var(--border)}
+.c-kv dt{flex:none;width:88px;color:var(--text-2)}
+.c-kv dd{margin:0;color:var(--text);word-break:break-all}
+.c-kv dd .num{font-variant-numeric:tabular-nums}
+
+/* ---------- 16. 统计卡（设计稿数据卡；数字 tabular-nums） ---------- */
+.c-stat{background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-ring-sm);
+  padding:var(--sp-4) var(--sp-5)}
+.c-stat .label{font-size:var(--fs-12);color:var(--text-2)}
+.c-stat .value{font-size:var(--fs-28);font-weight:var(--fw-700);line-height:1.3;margin-top:2px;
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.c-stat .sub{font-size:var(--fs-12);color:var(--text-3);margin:2px 0 0}
+
+/* ---------- 17. 表格（≙ UC .layui-table：白面细环，悬停灰染） ---------- */
+.c-table-wrap{background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-ring-sm);overflow:hidden}
+.c-table{width:100%;border-collapse:collapse;background:var(--surface);color:var(--text);font-size:var(--fs-13)}
+.c-table thead th{background:var(--surface-3);color:var(--text-2);font-size:var(--fs-12);
+  font-weight:var(--fw-600);text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);white-space:nowrap}
+.c-table tbody td{padding:10px 14px;border-bottom:1px solid var(--border)}
+.c-table tbody tr:last-child td{border-bottom:0}
+.c-table tbody tr:hover{background:var(--surface-2)}
+.c-table a{color:var(--text);text-decoration:none}
+.c-table a:hover{color:var(--link-hover);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:768px){.c-table-wrap{overflow-x:auto}.c-table{min-width:560px}}
+
+/* ---------- 18. 弹窗壳（≙ UC .editdivs.uf-modal；配 .c-mask 使用） ---------- */
+.c-mask{position:fixed;inset:0;background:rgba(9,9,11,.4);z-index:9998}
+.c-modal{position:fixed;width:100%;max-width:720px;max-height:90vh;top:50%;left:50%;
+  transform:translate(-50%,-50%);z-index:9999;display:flex;flex-direction:column;overflow:hidden;
+  background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-pop)}
+.c-modal-hd{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);
+  padding:14px 20px;border-bottom:1px solid var(--border);
+  font-size:var(--fs-15);font-weight:var(--fw-600);color:var(--text)}
+.c-modal-hd .close{cursor:pointer;color:var(--text-3);background:none;border:0;font-size:18px;line-height:1;font-family:inherit}
+.c-modal-bd{padding:var(--sp-5);overflow-y:auto;color:var(--text)}
+.c-modal-ft{display:flex;justify-content:flex-end;gap:var(--sp-2);padding:12px 20px;border-top:1px solid var(--border)}
+@media (max-width:768px){
+  .c-modal{max-width:100%;border-radius:0;top:0;left:0;transform:none;height:100%;max-height:100%;overflow:auto}
+}
+/* 桌面档（20261125 增补）：实测 900×720 设置窗、1280 主窗下 720px 弹窗均不溢出；
+   补两侧安全边距，宿主窗再窄（769~720px 区间）时也不贴边。≤768px 仍走上面全屏档。 */
+@media (min-width:769px){
+  .c-modal{width:calc(100% - 48px)}
+}
+
+/* ---------- 19. 头像 ---------- */
+.c-avatar{flex:none;width:36px;height:36px;border-radius:50%;background:var(--surface-2);
+  display:grid;place-items:center;font-size:13px;font-weight:var(--fw-600);color:var(--text-2);overflow:hidden}
+.c-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ---------- 20. 复合行：推送渠道 / 推送规则 + 启停开关（20261125 增补） ----------
+   .c-row-chan  渠道行：状态点(.st) + 名称 + 模式 + 24h 数字 + 操作
+   .c-row-rule  规则行：来源(.src) + 条件句(.cond) + 渠道 chip + 统计 + 启停(.c-sw)
+   状态点布尔语义：.ok / .warn / .bad（默认灰=未接入）；整行 .off = 已停用置灰。
+   数字 tabular-nums；圆角只用既有档位；阴影只用 --shadow-ring 族。
+   行内状态点用 .st（不复用 .c-badge .dot 命名，避免后代选择器互相覆盖）。 */
+.c-row-chan,.c-row-rule{display:flex;align-items:center;gap:var(--sp-3);padding:12px 20px;
+  font-size:var(--fs-13);color:var(--text)}
+.c-row-chan+.c-row-chan,.c-row-rule+.c-row-rule,.c-row-chan+.c-row-rule,.c-row-rule+.c-row-chan{
+  border-top:1px solid var(--border)}
+.c-row-chan .st,.c-row-rule .st{flex:none;width:8px;height:8px;border-radius:50%;background:var(--border-strong)}
+.c-row-chan .st.ok,.c-row-rule .st.ok{background:var(--success)}
+.c-row-chan .st.warn,.c-row-rule .st.warn{background:var(--warning)}
+.c-row-chan .st.bad,.c-row-rule .st.bad{background:var(--danger)}
+.c-row-chan .name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-weight:var(--fw-500);color:var(--text)}
+.c-row-chan.off .name,.c-row-rule.off .cond{color:var(--text-read)}
+.c-row-chan .mode,.c-row-rule .src{flex:none;height:20px;padding:0 8px;display:inline-flex;align-items:center;
+  border-radius:var(--radius-sm);background:var(--surface-2);color:var(--text-2);
+  font-size:var(--fs-12);white-space:nowrap}
+.c-row-rule .cond{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:var(--text-body)}
+.c-row-rule .cond b{color:var(--text);font-weight:var(--fw-500)}
+.c-row-chan .num,.c-row-rule .num{flex:none;text-align:right;
+  font-variant-numeric:tabular-nums;font-weight:var(--fw-600);color:var(--text-2);white-space:nowrap}
+.c-row-chan .num small,.c-row-rule .num small{font-size:var(--fs-12);font-weight:var(--fw-400);
+  color:var(--text-3);margin-left:4px}
+.c-row-chan .ops{flex:none;display:flex;gap:var(--sp-2)}
+.c-sw{position:relative;flex:none;display:inline-block;width:36px;height:20px;padding:0;border:0;cursor:pointer;
+  border-radius:var(--radius-pill);background:var(--surface-hover);box-shadow:var(--shadow-ring);
+  appearance:none;-webkit-appearance:none;transition:background var(--dur-fast)}
+.c-sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;
+  background:var(--surface);box-shadow:var(--shadow-ring-sm);transition:transform var(--dur-fast) var(--ease)}
+.c-sw:hover{background:var(--border-strong)}
+.c-sw.on{background:var(--primary)}
+.c-sw.on::after{transform:translateX(16px)}
+.c-sw[disabled],.c-sw.disabled{opacity:.45;cursor:not-allowed}
+@media (max-width:768px){
+  .c-row-chan{display:grid;grid-template-columns:auto 1fr auto;column-gap:var(--sp-2);row-gap:6px;
+    grid-template-areas:"st name ops" "mode num ops";padding:12px 16px}
+  .c-row-chan .st{grid-area:st}
+  .c-row-chan .name{grid-area:name}
+  .c-row-chan .mode{grid-area:mode}
+  .c-row-chan .num{grid-area:num;text-align:left}
+  .c-row-chan .ops{grid-area:ops;align-self:center}
+  .c-row-rule{display:grid;grid-template-columns:auto 1fr auto;column-gap:var(--sp-2);row-gap:6px;
+    grid-template-areas:"cond cond sw" "src badge num";padding:12px 16px}
+  .c-row-rule .cond{grid-area:cond}
+  .c-row-rule .src{grid-area:src}
+  .c-row-rule .c-badge{grid-area:badge;justify-self:start}
+  .c-row-rule .num{grid-area:num;text-align:right}
+  .c-row-rule .c-sw{grid-area:sw;align-self:center}
+}
+
+/* ---------- 21. 指标条：单行 KPI（20261125 增补，替代四宫格） ----------
+   一维指标并一行，竖线分隔；≤768px 折 2×2。数字 tabular-nums，单位/标签 12px。 */
+.c-statbar{display:flex;align-items:stretch;background:var(--surface);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-ring-sm);overflow:hidden}
+.c-statbar>*{flex:1 1 0;min-width:0;padding:12px var(--sp-4)}
+.c-statbar>*+*{border-left:1px solid var(--border)}
+.c-statbar .label{display:flex;align-items:center;gap:4px;font-size:var(--fs-12);color:var(--text-3);white-space:nowrap}
+.c-statbar .label .c-ic{width:14px;height:14px}
+.c-statbar .value{margin-top:2px;font-size:var(--fs-18);font-weight:var(--fw-600);line-height:1.4;
+  font-variant-numeric:tabular-nums;color:var(--text);white-space:nowrap}
+.c-statbar .value small{font-size:var(--fs-12);font-weight:var(--fw-400);color:var(--text-3);margin-left:2px}
+@media (max-width:768px){
+  .c-statbar{flex-wrap:wrap}
+  .c-statbar>*{flex:1 1 40%}
+  .c-statbar>*:nth-child(odd){border-left:0}
+  .c-statbar>*:nth-child(n+3){border-top:1px solid var(--border)}
+}
+
+/* ===== Apple 接线 apple-layer-20261127 r2（2026-11-29，纯增可整块回退）===== */
+/* 选型真源：/design/rounds.json apple-layer-20261127 chosen=a-1+a-4；本轮=组件接线（只接实存 c-* 类）。
+   零新令牌零裸色（全 var()）；c-btn/c-input/c-seg 轨道等"控件"圆角一个不动；
+   c-feed 行 / c-sw 开关本轮未接（样张未点名，宁少勿错）。
+   回退：整块删除本块 -> 版本戳再递增 -> 清 fastcgi 缓存 + nginx -s reload。 */
+
+/* ① 紧凑控件按压回弹（c-btn 八变体共享基类故只接基类；disabled 不缩放） */
+.c-btn,.c-seg-item{transition:transform var(--dur-micro) var(--ease-spring),background var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease)}
+.c-btn:active:not([disabled]):not(.disabled),.c-seg-item:active{transform:scale(.93)}
+
+/* ② 容器外壳 16px（卡片/统计卡/指标条/表格壳；原 --radius-lg 12px 档升容器档） */
+.c-card,.c-stat,.c-statbar,.c-table-wrap{border-radius:var(--radius-container)}
+
+/* ③ modal 壳 24px（仅桌面 >768px；≤768px 全屏档 radius:0 既有语义保留） */
+@media (min-width:769px){
+  .c-modal{border-radius:var(--radius-container-lg)}
+}
+
+/* ④ chip 类触控命中面（c-chips 标签 chips；触屏 44 / 桌面指针 28；不放大文字） */
+.c-chips a,.c-chips span{min-height:var(--tap-min)}
+@media (pointer:fine){
+  .c-chips a,.c-chips span{min-height:28px}
+}
+
+/* ⑤ squircle 渐进增强（仅容器档） */
+@supports (corner-shape: squircle){
+  .c-card,.c-stat,.c-statbar,.c-table-wrap,.c-modal{corner-shape:squircle}
+}
+
+/* ⑥ prefers-reduced-motion：本轮新增 transform/transition 显式失效 */
+@media (prefers-reduced-motion: reduce){
+  .c-btn,.c-btn:active,.c-seg-item,.c-seg-item:active,
+  .c-chips a,.c-chips span{transition:none;transform:none}
+}
+
+/* ============================================================
+   弹窗底座 xbui_20261203（去 layer 第 1 批，只增不改）
+   消费端：/zb_users/theme/xianbao_theme/script/app/xb-ui.js（window.xbUI）
+   选型真源：test/design/rounds.json modal-20261203 chosen=a 基准卡片
+   ——
+   硬约束（站长 20261203）：
+     · 尺寸档 sm 360 / md 420 / lg 560 / xl 720；alert·confirm·prompt 默认 sm，
+       邀请码等资金/表单类小弹窗固定 sm，桌面不得出现 720。
+     · ≤768px 两档：data-tier="dialog" 居中/底部小卡（max-height 80vh，绝不铺满）；
+       data-tier="sheet" 底部 sheet（92vh，上圆角，safe-area）。
+     · 既有 .c-modal 的 ≤768 全屏规则（§18）**不改**，由下面 [data-tier] 规则按特异性覆盖，
+       现有 .c-modal 使用方（design/push-rows-20261125/modal.html）不受影响。
+     · 尺寸走 --xbui-w / --xbui-h（JS 只夹不放，area 不突破档位上限），sheet 档用直写宽度，
+       避免 inline 宽度在手机上把 sheet 撑出视口。
+   回滚：整块删除 + 版本戳再递增 + 清 fastcgi 缓存 + nginx -s reload。
+   ============================================================ */
+
+/* ---- 1. 尺寸档与壳（z 阶梯见 tokens.css --z-modal-raised / --z-toast-raised） ---- */
+.c-mask[data-xbui-mask]{z-index:var(--z-modal-raised,100010)}
+.c-modal[data-size="sm"]{--xbui-w:360px}
+.c-modal[data-size="md"]{--xbui-w:420px}
+.c-modal[data-size="lg"]{--xbui-w:560px}
+.c-modal[data-size="xl"]{--xbui-w:720px}
+.c-modal[data-xbui]{
+  width:var(--xbui-w,420px);
+  height:var(--xbui-h,auto);
+  max-width:calc(100vw - 32px);
+  max-height:86vh;
+  z-index:calc(var(--z-modal-raised,100010) + 1);
+  animation:xbui-fade-in var(--dur) var(--ease) both;
+}
+.c-modal[data-xbui]:focus{outline:none}
+.c-modal[data-xbui]:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+
+.c-modal[data-xbui].is-out{animation:xbui-fade-out var(--dur-fast) var(--ease) both;pointer-events:none}
+
+/* ---- 2. 标题 / 正文 / 底栏（只作用于 xbui 注入的弹窗） ---- */
+.c-modal[data-xbui] .c-modal-hd{flex:none}
+.c-modal[data-xbui] .c-modal-hd b{flex:1;min-width:0;font-size:var(--fs-15);font-weight:var(--fw-600);
+  line-height:1.35;overflow-wrap:anywhere}
+.c-modal[data-xbui] .c-modal-hd .close{
+  flex:none;width:28px;height:28px;margin:-4px -6px -4px 0;padding:0;display:grid;place-items:center;
+  border-radius:var(--radius-sm);background:none;border:0;color:var(--text-3);font-family:inherit;
+  font-size:20px;line-height:1;cursor:pointer;transition:background var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease)}
+.c-modal[data-xbui] .c-modal-hd .close:hover{background:var(--surface-2);color:var(--text)}
+.c-modal[data-xbui] .c-modal-hd .close:focus-visible{outline:2px solid var(--focus-ring);outline-offset:1px}
+.c-modal[data-xbui] .c-modal-hd .close:only-child{margin-left:auto}
+.c-modal[data-xbui] .c-modal-bd{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  font-size:var(--fs-14);line-height:1.68;color:var(--text-body)}
+.c-modal[data-xbui] .c-modal-ft{flex:none}
+.c-modal[data-xbui] .c-modal-ft .c-btn{height:36px;padding:0 16px}
+.c-modal[data-xbui] .c-modal-ft[data-align="center"]{justify-content:center}
+.c-modal[data-xbui] .c-modal-ft[data-align="left"]{justify-content:flex-start}
+
+/* 正文 prose 基础间距（弹窗里塞公告/富文本时的最小可读性；首尾去掉多余外边距） */
+.c-modal[data-xbui] .c-modal-bd>*:first-child{margin-top:0}
+.c-modal[data-xbui] .c-modal-bd>*:last-child{margin-bottom:0}
+.c-modal[data-xbui] .c-modal-bd p{margin:0 0 10px}
+.c-modal[data-xbui] .c-modal-bd ul,.c-modal[data-xbui] .c-modal-bd ol{margin:0 0 12px;padding-left:18px}
+.c-modal[data-xbui] .c-modal-bd li{margin:0 0 6px}
+.c-modal[data-xbui] .c-modal-bd li::marker{color:var(--text-3)}
+.c-modal[data-xbui] .c-modal-bd b,.c-modal[data-xbui] .c-modal-bd strong{color:var(--text);font-weight:var(--fw-600)}
+.c-modal[data-xbui] .c-modal-bd a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.c-modal[data-xbui] .c-modal-bd a:hover{color:var(--link-hover)}
+.c-modal[data-xbui] .c-modal-bd img{max-width:100%;height:auto}
+.c-modal[data-xbui] .c-modal-bd h3,.c-modal[data-xbui] .c-modal-bd h4{margin:0 0 8px;
+  font-size:var(--fs-14);font-weight:var(--fw-600);color:var(--text);line-height:1.5}
+.c-modal[data-xbui] .c-prompt{margin:0}
+
+/* icon（layer icon 0/1/2/3/5/6/16 的站内映射：只做语义色，不做 layer 皮肤） */
+.c-modal[data-xbui] .c-modal-ico{display:flex;justify-content:center;margin:0 0 12px}
+.c-modal[data-xbui] .c-modal-ico>span{display:grid;place-items:center;width:36px;height:36px;
+  border-radius:50%;background:var(--surface-2);color:var(--text-2);
+  font-size:var(--fs-18);font-weight:var(--fw-600);line-height:1}
+.c-modal[data-xbui] .c-modal-ico[data-icon="1"]>span{background:var(--surface-2);color:var(--success-text)}
+.c-modal[data-xbui] .c-modal-ico[data-icon="2"]>span{background:var(--danger-bg);color:var(--danger-text)}
+.c-modal[data-xbui] .c-modal-ico[data-icon="0"]>span{background:var(--warning-bg);color:var(--warning-text)}
+
+/* iframe（type:2 协议页）：bd 去内边距，iframe 撑满剩余高度 */
+.c-modal[data-xbui] .c-modal-bd--flush{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.c-modal[data-xbui] .c-modal-frame{flex:1 1 auto;width:100%;height:100%;min-height:0;border:0;
+  display:block;background:var(--surface)}
+
+/* ---- 3. 转圈 / loading（遮罩 + 居中卡；layer.load 的替代） ---- */
+.c-spin{display:inline-block;box-sizing:border-box;width:26px;height:26px;border-radius:50%;
+  border:2.5px solid var(--border);border-top-color:var(--primary);
+  animation:xbui-spin .8s linear infinite}
+.c-loading{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+  z-index:calc(var(--z-modal-raised,100010) + 1);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  min-width:112px;max-width:calc(100vw - 48px);box-sizing:border-box;
+  padding:18px 22px;border-radius:var(--radius-container);
+  background:var(--surface);box-shadow:var(--shadow-pop);
+  color:var(--text-2);font-size:var(--fs-13);line-height:1.5;text-align:center;
+  animation:xbui-fade-in var(--dur) var(--ease) both}
+.c-loading.is-out{animation:xbui-fade-out var(--dur-fast) var(--ease) both;pointer-events:none}
+.c-loading .c-loading-tx{max-width:100%;overflow-wrap:anywhere}
+
+/* ---- 4. toast / msg（反相底：日黑底白字、夜白底黑字；与既有 layer.msg 同语言） ---- */
+.c-toasts{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);
+  z-index:var(--z-toast-raised,100020);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  max-width:calc(100vw - 32px);pointer-events:none}
+.c-toast{display:flex;align-items:center;gap:8px;max-width:100%;box-sizing:border-box;
+  padding:9px 14px;border-radius:var(--radius-pill);
+  background:var(--text);color:var(--bg);font-size:var(--fs-13);line-height:1.4;
+  box-shadow:var(--shadow-pop);
+  animation:xbui-toast-in var(--dur) var(--ease-spring) both}
+.c-toast.is-out{animation:xbui-toast-out var(--dur-fast) var(--ease) both}
+.c-toast .ic{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;
+  background:var(--bg);color:var(--text);font-size:var(--fs-12);font-weight:var(--fw-700);
+  font-style:normal;line-height:1}
+.c-toast .c-spin{flex:none;width:14px;height:14px;border-width:2px;
+  border-color:var(--bg);border-top-color:var(--text);opacity:.9}
+.c-toast .tx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---- 5. tips（锚定气泡，无遮罩；替代 layer.tips） ---- */
+.c-tip{position:fixed;z-index:var(--z-toast-raised,100020);box-sizing:border-box;
+  max-width:280px;padding:8px 11px;border-radius:var(--radius);
+  background:var(--surface);color:var(--text);box-shadow:var(--shadow-pop);
+  font-size:var(--fs-12);line-height:1.55;overflow-wrap:anywhere;
+  animation:xbui-fade-in var(--dur) var(--ease) both}
+.c-tip.is-out{animation:xbui-fade-out var(--dur-fast) var(--ease) both}
+.c-tip::after{content:"";position:absolute;width:8px;height:8px;box-sizing:border-box;
+  background:var(--surface);border:1px solid var(--border);transform:rotate(45deg)}
+.c-tip[data-place="top"]::after{bottom:-4px;left:var(--xbui-ax,16px);border-top:0;border-left:0}
+.c-tip[data-place="bottom"]::after{top:-4px;left:var(--xbui-ax,16px);border-bottom:0;border-right:0}
+.c-tip[data-place="left"]::after{right:-4px;top:50%;margin-top:-4px;border-bottom:0;border-left:0}
+.c-tip[data-place="right"]::after{left:-4px;top:50%;margin-top:-4px;border-top:0;border-right:0}
+.c-tip[data-tone="dark"]{background:var(--text);color:var(--bg)}
+.c-tip[data-tone="dark"]::after{background:var(--text);border-color:var(--text)}
+
+/* ---- 6. 移动端两档（硬契约，覆盖 §18 的全屏档） ---- */
+@media (max-width:768px){
+  .c-modal[data-xbui] .c-modal-hd{padding:13px 16px}
+  .c-modal[data-xbui] .c-modal-bd{padding:var(--sp-4)}
+  .c-modal[data-xbui] .c-modal-ft{padding:10px 16px}
+  .c-modal[data-xbui] .c-modal-hd .close{width:32px;height:32px;font-size:21px}
+  .c-modal[data-xbui] .c-modal-ft .c-btn{height:44px;padding:0 14px}
+  .c-toasts{bottom:calc(60px + env(safe-area-inset-bottom))}
+
+  /* dialog 档：居中卡片，绝不铺满（高 ≠ 视口高） */
+  .c-modal[data-tier="dialog"]{
+    top:50%;left:50%;transform:translate(-50%,-50%);
+    height:auto;max-height:80vh;border-radius:var(--radius-container);overflow:hidden}
+
+  /* sheet 档：底部滑出，上圆角，92vh（协议 iframe / 长内容） */
+  .c-modal[data-tier="sheet"]{
+    top:auto;bottom:0;left:0;transform:none;
+    width:100%;max-width:100%;height:92vh;max-height:92vh;
+    border-radius:var(--radius-container-lg) var(--radius-container-lg) 0 0;
+    padding-bottom:env(safe-area-inset-bottom);overflow:hidden}
+}
+
+/* ---- 7. 动效（150~200ms fade；reduced-motion 全关） ---- */
+@keyframes xbui-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes xbui-fade-out{from{opacity:1}to{opacity:0}}
+@keyframes xbui-toast-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes xbui-toast-out{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(6px)}}
+@keyframes xbui-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){
+  .c-modal[data-xbui],.c-modal[data-xbui].is-out,
+  .c-loading,.c-loading.is-out,
+  .c-toast,.c-toast.is-out,
+  .c-tip,.c-tip.is-out{animation:none}
+}
+
+/* ============================================================
+   后台组件补货 layui_remove_step1_20261203（去 layui 步骤 1，**只增不改**）
+   目的：让 std_pic_manager 三页（main/cdnmain/toolmain）可以零 layui 重写。
+   映射（layui → 本站）：layui-form-item → .c-field
+                        layui-form-label → .c-field-label
+                        layui-input-block → .c-field-body
+                        lay-skin="switch" → .c-switch（原生 checkbox）
+                        lay-skin="primary" / 裸 radio → .c-check / .c-radio
+                        <select> → .c-select
+                        layui-progress → .c-progress
+                        layui-collapse → .c-collapse
+                        layui-tab / layui-tab-item → .c-tabs / .c-tab-panel
+                        layui-table 交互态 → §29
+   硬约束：
+     · 零裸色值（全部 var(--*)），html.night 与 13 套 [data-xb-theme] 下自动成立；
+       新增的只有**组件内私有自定义属性**（--c-*），不进 tokens.css、不参与皮肤矩阵。
+     · 后台 admin.css 有全局 `label{float:left;line-height:30px}`、
+       `input,select{border:1px solid #999}`、`table{box-shadow:0 0 .5em}`、
+       `button{background:#3a6ea5;color:#fff}` —— 这些选择器特异性 (0,0,1)/(0,1,1)，
+       故交互控件一律用**双类或后代选择器**（.c-switch.c-switch / .c-check>input）
+       把特异性抬到 (0,2,0) 以上，避免逐条 !important。
+     · 触控：--tap-min（触屏 44 / 桌面指针 28）只用于行高与命中面，不放大视觉尺寸。
+   回滚：整块删除 + 版本戳回退 + 清 fastcgi 缓存 + nginx -s reload。
+   ============================================================ */
+
+/* ---------- 22. 表单栅格（≙ layui-form-item / label / input-block） ----------
+   flex 取代 layui 的 float：label 定宽（默认 80px，--pane 变体 110px，对齐 layui-form-pane），
+   body 吃满剩余宽度。min-width:0 是本站踩过的坑（裸 1fr + nowrap 会撑到 1.8 万 px）：
+   `.c-field>*{min-width:0}` + `.c-field-body{min-width:0}` 双层兜底，
+   内部再有 nowrap 长串（URL/密钥/路径）也不会把父容器顶爆。
+   窄屏 ≤768 自动堆叠为上下结构（label 在上、左对齐），CJK 标签折行不断字。 */
+.c-field{display:flex;align-items:flex-start;gap:var(--sp-3);margin:0 0 var(--sp-3);clear:both;float:none}
+.c-field>*{min-width:0}
+.c-field--pane{--c-field-label-w:110px}
+.c-field-label{flex:none;float:none;width:var(--c-field-label-w,80px);min-width:0;
+  padding:8px 0 0;margin:0;line-height:20px;text-align:right;white-space:normal;
+  word-break:break-word;overflow-wrap:anywhere;
+  font-size:var(--fs-13);font-weight:var(--fw-400);color:var(--text-2);cursor:default}
+.c-field-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px;float:none;line-height:1.6}
+/* body 内的说明文字（≙ layui 里 label 下面那行灰字） */
+.c-field-tip{font-size:var(--fs-12);line-height:1.6;color:var(--text-3);overflow-wrap:anywhere}
+.c-field-tip a{color:var(--text-2);text-decoration:underline;text-underline-offset:3px}
+.c-field-tip a:hover{color:var(--link-hover)}
+/* 行内多控件（几个 input 排一行，≙ layui-input-inline 并列） */
+.c-field-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.c-field-row>*{min-width:0}
+/* 无 label 的整行（按钮行 / 说明行） */
+.c-field--flush .c-field-body{margin-left:0}
+@media (max-width:768px){
+  .c-field{display:block}
+  .c-field-label{width:auto;padding:0 0 4px;text-align:left;line-height:1.5}
+  .c-field--pane{--c-field-label-w:auto}
+  .c-field--pane .c-field-label{width:auto}
+}
+
+/* ---------- 23. 开关（≙ lay-skin="switch"，13 处） ----------
+   原生 <input type="checkbox" class="c-switch"> 直接自绘，不加包裹节点：
+   标签仍可被 <label for> 点击、可 Tab 聚焦、可读屏朗读 checked。
+   尺寸 44×24（--tap-min 的触控高度要求由行高补，不放大视觉）。
+   双类 .c-switch.c-switch 是必要的：admin.css 的 input[type=checkbox] 是 (0,1,1)。 */
+.c-switch.c-switch{appearance:none;-webkit-appearance:none;position:relative;flex:none;
+  display:inline-block;vertical-align:middle;width:44px;height:24px;margin:0;padding:0;
+  border:0;border-radius:var(--radius-pill);background:var(--border-strong);
+  cursor:pointer;transition:background var(--dur-fast) var(--ease)}
+.c-switch.c-switch::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;
+  border-radius:50%;background:var(--surface);box-shadow:var(--shadow-ring-sm);
+  transition:transform var(--dur-fast) var(--ease)}
+.c-switch.c-switch:hover{background:var(--text-3)}
+.c-switch.c-switch:checked{background:var(--primary)}
+.c-switch.c-switch:checked::after{transform:translateX(20px)}
+.c-switch.c-switch:checked:hover{background:var(--primary-hover)}
+.c-switch.c-switch:focus{outline:none;box-shadow:0 0 0 3px var(--focus-halo)}
+.c-switch.c-switch:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.c-switch.c-switch[disabled],.c-switch.c-switch.is-disabled{opacity:.45;cursor:not-allowed}
+.c-switch.c-switch[disabled]:hover{background:var(--border-strong)}
+.c-switch.c-switch:checked[disabled]:hover{background:var(--primary)}
+/* 带文案的开关行（开关 + 说明） */
+.c-switch-row{display:flex;align-items:center;gap:var(--sp-2);min-width:0}
+.c-switch-row .c-switch-tx{font-size:var(--fs-13);color:var(--text-2);min-width:0;
+  overflow-wrap:anywhere;cursor:pointer}
+@media (prefers-reduced-motion: reduce){
+  .c-switch.c-switch,.c-switch.c-switch::after{transition:none}
+}
+
+/* ---------- 24. 勾选 / 单选（≙ lay-skin="primary" 3 处 + 裸 radio 21 处） ----------
+   两种用法都支持：
+     a) <label class="c-check"><input type="checkbox">文案</label>   ← label 容器（推荐）
+     b) <input type="checkbox" class="c-check-input">                ← 裸 input（表格行首/全选）
+   自绘在原生 input 上（appearance:none），**不 display:none**：保留键盘可达与读屏语义。
+   18×18 命中面比 layui 的 16 大 2px；label 容器用 --tap-min 撑行高。 */
+.c-check,.c-radio{display:inline-flex;align-items:center;gap:var(--sp-2);
+  float:none;margin:0;padding:0;min-width:0;min-height:var(--tap-min);
+  line-height:1.5;font-size:var(--fs-13);color:var(--text);cursor:pointer;vertical-align:middle}
+.c-check+.c-check,.c-radio+.c-radio{margin-left:var(--sp-3)}
+.c-check>input[type="checkbox"],.c-radio>input[type="radio"],
+input.c-check-input,input.c-radio-input{
+  appearance:none;-webkit-appearance:none;position:relative;flex:none;
+  display:inline-block;vertical-align:middle;width:18px;height:18px;margin:0;padding:0;
+  border:0;background:var(--surface);box-shadow:var(--shadow-ring-strong);
+  cursor:pointer;transition:background var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease)}
+.c-check>input[type="checkbox"],input.c-check-input{border-radius:var(--radius-sm)}
+.c-radio>input[type="radio"],input.c-radio-input{border-radius:50%}
+.c-check>input:hover,.c-radio>input:hover,
+input.c-check-input:hover,input.c-radio-input:hover{box-shadow:var(--shadow-ring-pop)}
+/* 选中：实心 primary 底 + on-primary 勾 / 圆点 */
+.c-check>input:checked,input.c-check-input:checked,
+.c-radio>input:checked,input.c-radio-input:checked{background:var(--primary);box-shadow:none}
+.c-check>input:checked::after,input.c-check-input:checked::after{
+  content:"";position:absolute;left:5px;top:2px;width:4px;height:8px;
+  border:2px solid var(--on-primary);border-top:0;border-left:0;transform:rotate(42deg)}
+.c-radio>input:checked::after,input.c-radio-input:checked::after{
+  content:"";position:absolute;top:50%;left:50%;width:7px;height:7px;border-radius:50%;
+  background:var(--on-primary);transform:translate(-50%,-50%)}
+/* 半选（表格全选框 indeterminate）：横杠覆盖勾 */
+.c-check>input:indeterminate,input.c-check-input:indeterminate{background:var(--primary);box-shadow:none}
+.c-check>input:indeterminate::after,input.c-check-input:indeterminate::after{
+  content:"";position:absolute;left:4px;top:8px;width:10px;height:2px;
+  border:0;transform:none;background:var(--on-primary)}
+.c-check>input:focus,input.c-radio>input:focus,
+input.c-check-input:focus,input.c-radio-input:focus{outline:none;box-shadow:0 0 0 3px var(--focus-halo)}
+.c-check>input:focus-visible,.c-radio>input:focus-visible,
+input.c-check-input:focus-visible,input.c-radio-input:focus-visible{
+  outline:2px solid var(--focus-ring);outline-offset:2px}
+.c-check>input[disabled],.c-radio>input[disabled],
+input.c-check-input[disabled],input.c-radio-input[disabled]{opacity:.45;cursor:not-allowed}
+.c-check.is-disabled,.c-radio.is-disabled{opacity:.45;cursor:not-allowed}
+.c-check .c-check-tx,.c-radio .c-radio-tx{min-width:0;overflow-wrap:anywhere}
+/* 竖排组（多个 radio 一行放不下时，≙ layui 的换行排列） */
+.c-check-group,.c-radio-group{display:flex;flex-wrap:wrap;align-items:center;
+  column-gap:var(--sp-3);row-gap:2px;min-width:0}
+.c-check-group .c-check+.c-check,.c-radio-group .c-radio+.c-radio{margin-left:0}
+@media (prefers-reduced-motion: reduce){
+  .c-check>input,.c-radio>input,input.c-check-input,input.c-radio-input{transition:none}
+}
+
+/* ---------- 25. 下拉（≙ layui 的 select；当前三页 0 处，cdnmain 重写可能需要） ----------
+   原生 <select class="c-select">，去掉系统箭头后用 ::after 画 chevron 做不到
+   （select 不允许伪元素覆盖内容区），改用背景 SVG data-uri：
+   颜色必须是字面值 → 用 currentColor 不可行（data-uri 不继承），
+   故这里**不用图标**，保留系统原生箭头（夜间 color-scheme:dark 已让原生箭头变浅色）。
+   这样零裸色、零额外图片请求，视觉上仅统一了外壳。 */
+.c-select{display:inline-block;vertical-align:middle;height:36px;max-width:100%;margin:0;
+  padding:0 10px;border:0;border-radius:var(--radius);background:var(--surface);
+  box-shadow:var(--shadow-ring-strong);font-family:inherit;font-size:var(--fs-13);color:var(--text);
+  cursor:pointer;transition:box-shadow var(--dur-fast) var(--ease)}
+.c-select:hover{box-shadow:var(--shadow-ring-pop)}
+.c-select:focus{outline:none;box-shadow:0 0 0 1px var(--focus-ring),0 0 0 4px var(--focus-halo)}
+.c-select[disabled]{opacity:.45;cursor:not-allowed}
+.c-select--sm{height:30px;font-size:var(--fs-12)}
+@media (max-width:768px){.c-select{font-size:var(--fs-16)}}
+
+/* ---------- 26. 进度（≙ layui-progress，2 处） ----------
+   --p（0~100 的数值）控制宽度：width:calc(var(--p,0) * 1%)。
+   JS 只改 --p 与 aria-valuenow，不碰 style.width（避免被宿主的 inline 样式覆盖）。
+   tong 语义：默认主色；[data-tone="success|warning|danger"] 走语义色。 */
+.c-progress{position:relative;display:flex;align-items:center;gap:var(--sp-2);
+  width:100%;max-width:100%;min-width:0}
+.c-progress-bar{position:relative;flex:1 1 auto;height:8px;min-width:0;overflow:hidden;
+  border-radius:var(--radius-pill);background:var(--surface-2)}
+.c-progress-bar::before{content:"";display:block;height:100%;width:calc(var(--p,0) * 1%);
+  border-radius:inherit;background:var(--primary);transition:width var(--dur) var(--ease)}
+.c-progress[data-tone="success"] .c-progress-bar::before{background:var(--success)}
+.c-progress[data-tone="warning"] .c-progress-bar::before{background:var(--warning)}
+.c-progress[data-tone="danger"] .c-progress-bar::before{background:var(--danger)}
+.c-progress-tx{flex:none;font-size:var(--fs-12);font-weight:var(--fw-500);color:var(--text-2);
+  font-variant-numeric:tabular-nums;white-space:nowrap;min-width:34px;text-align:right}
+.c-progress--lg .c-progress-bar{height:14px}
+.c-progress--sm .c-progress-bar{height:4px}
+/* 独立条（无 .c-progress 外壳时直接给 .c-progress-bar 也能用） */
+.c-progress-bar:only-child{flex:1 1 auto}
+@media (prefers-reduced-motion: reduce){
+  .c-progress-bar::before{transition:none}
+}
+
+/* ---------- 27. 折叠（≙ layui-collapse，10 处 + 1 处） ----------
+   结构：.c-collapse > (.c-collapse-hd[aria-expanded] + .c-collapse-bd)。
+   显隐由 aria-expanded 驱动（兄弟选择器），JS 同时同步 hidden 属性：
+   即使 JS 只改了 aria，也能收起（负控要求「aria 驱动」）。
+   hd 用 <button> 或 <div role="button" tabindex="0"> 都可以。 */
+.c-collapse{display:block;margin:0 0 var(--sp-2);border-radius:var(--radius);
+  background:var(--surface);box-shadow:var(--shadow-ring-sm);overflow:hidden}
+.c-collapse-hd{display:flex;align-items:center;gap:var(--sp-2);width:100%;min-height:var(--tap-min);
+  margin:0;padding:9px var(--sp-3);border:0;background:none;cursor:pointer;
+  font-family:inherit;font-size:var(--fs-13);font-weight:var(--fw-500);color:var(--text);
+  text-align:left;line-height:1.5;transition:background var(--dur-fast) var(--ease)}
+.c-collapse-hd:hover{background:var(--surface-2)}
+.c-collapse-hd:focus{outline:none}
+.c-collapse-hd:focus-visible{outline:2px solid var(--focus-ring);outline-offset:-2px}
+.c-collapse-hd+.c-collapse-bd{border-top:1px solid var(--border)}
+.c-collapse-hd[aria-expanded="false"]+.c-collapse-bd{display:none}
+.c-collapse-bd{display:block;padding:var(--sp-3);font-size:var(--fs-12);line-height:1.75;
+  color:var(--text-2);overflow-wrap:anywhere}
+.c-collapse-bd[hidden]{display:none}
+.c-collapse-bd img{max-width:100%;height:auto;border-radius:var(--radius-sm);display:block}
+/* 箭头（≙ layui 折叠按钮）：折叠态朝右，展开态朝下 */
+.c-collapse-hd::before{content:"";flex:none;width:0;height:0;
+  border:5px solid transparent;border-left-color:var(--text-3);
+  transition:transform var(--dur-fast) var(--ease)}
+.c-collapse-hd[aria-expanded="true"]::before{transform:rotate(90deg)}
+/* 标题文字吃满，右侧可挂状态徽标 */
+.c-collapse-hd .c-collapse-tx{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.c-collapse-hd .c-badge{flex:none}
+@media (prefers-reduced-motion: reduce){
+  .c-collapse-hd::before{transition:none}
+}
+
+/* ---------- 28. 页签面板（补 §8 .c-tabs 的行为约定，3 处 tab） ----------
+   §8 只有 tab 条样式，没有面板显示/隐藏约定。这里补：
+     · .c-tab-panel[hidden] → 隐藏（JS 切页签时设 hidden）
+     · .c-tab-panel.on       → 强制显示（兼容只切 class 不切 hidden 的老写法）
+   基类 .c-tabs/.c-tab **不重定义**（§8 已定义，重定义会改前台既有页签高度/overflow——
+   已用 CSS 逐属性 diff 实测出 4px 增高与 overflow:visible→auto，属真回归）。
+   这里只补「新增状态」与「面板」，以及只在后台（.c-ui 内）生效的键盘/触控增强。 */
+.c-tab:focus{outline:none}
+.c-tab:focus-visible{outline:2px solid var(--focus-ring);outline-offset:-2px;border-radius:var(--radius-sm)}
+.c-tab[disabled],.c-tab.is-disabled{opacity:.45;cursor:not-allowed}
+.c-tab-panel{display:block;min-width:0}
+.c-tab-panel[hidden]{display:none}
+.c-tab-panel.on:not([hidden]){display:block}
+.c-tab-panel .c-field:last-child{margin-bottom:0}
+
+/* ---------- 29. 表格增强（≙ layui-table 的交互态） ----------
+   §17 只有静态外观；这里补：表头排序、行选中、行内工具条、顶部工具区、空态。
+   后台 admin.css 有 `table>tbody>tr:nth-of-type(odd){background:#F4F4F4}`（特异性 0,1,3）
+   与 `table{box-shadow:0 0 .5em}`（0,0,1），会压掉 `.c-table` 的观感。这类「压 admin」的规则
+   **全部收进 .c-ui 作用域**（见 §34），前台不加载 admin.css 也绝不出现 .c-ui → 零命中、零改色。
+   （初版曾把 .c-table.c-table 写在全局，实测前台 tbody tr 底色由 transparent 变 --surface，
+     属真回归，已改为作用域化。）
+/* 顶部工具区（≙ layui 表格上方的 toolbar） */
+.c-table-toolbar{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+  padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--border);min-width:0}
+.c-table-toolbar .c-table-toolbar-tx{font-size:var(--fs-12);color:var(--text-3);
+  font-variant-numeric:tabular-nums;min-width:0}
+.c-table-toolbar .c-table-toolbar-tx b{color:var(--text);font-weight:var(--fw-600)}
+.c-table-toolbar .extra{margin-left:auto;display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+/* 行内工具条（≙ layui 的 templet 里那排按钮） */
+.c-table-tool{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.c-table-tool .c-btn-xs{height:26px}
+/* 行选中 */
+.c-table tbody tr.is-selected{background:var(--surface-active)}
+.c-table tbody tr.is-selected:hover{background:var(--surface-2)}
+/* 表头可点排序（th 上 data-sort + aria-sort；箭头用 border 三角，零裸色） */
+.c-table--sort thead th[data-sort]{cursor:pointer;user-select:none;-webkit-user-select:none;
+  transition:color var(--dur-fast) var(--ease)}
+.c-table--sort thead th[data-sort]:hover{color:var(--text)}
+.c-table--sort thead th[data-sort]:focus{outline:none}
+.c-table--sort thead th[data-sort]:focus-visible{outline:2px solid var(--focus-ring);outline-offset:-2px}
+.c-table--sort thead th[data-sort]::after{content:"";display:inline-block;width:0;height:0;
+  margin-left:6px;vertical-align:middle;border:4px solid transparent}
+.c-table--sort thead th[data-sort][aria-sort="ascending"]::after{
+  border-bottom-color:var(--text);margin-bottom:3px}
+.c-table--sort thead th[data-sort][aria-sort="descending"]::after{
+  border-top-color:var(--text);margin-top:3px}
+.c-table--sort thead th[data-sort][aria-sort="none"]::after,
+.c-table--sort thead th[data-sort]:not([aria-sort])::after{
+  border-bottom-color:var(--border-strong);border-top-color:var(--border-strong);
+  transform:scale(.75)}
+/* 勾选列：定宽 + 居中（≙ layui type:"checkbox" width:80） */
+/* 勾选列必须锁宽：表格是 auto layout，只写 width 会被其它列挤到 18px（实测 390 下）
+   → 同时给 min-width 与 nowrap，让 th/td 都撑住 44。 */
+.c-table .c-table-ck{width:44px;min-width:44px;white-space:nowrap;
+  text-align:center;padding-left:0;padding-right:0}
+.c-table .c-table-ck input{margin:0 auto}
+.c-table .c-table-ops{text-align:right;white-space:nowrap}
+/* 空态（≙ layui 的「无数据」行） */
+.c-table-empty{display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:34px var(--sp-4);text-align:center;color:var(--text-3);font-size:var(--fs-13)}
+.c-table-empty .c-ic{width:28px;height:28px;color:var(--border-strong)}
+.c-table-empty p{margin:0;line-height:1.6}
+.c-table-empty[hidden]{display:none}
+@media (max-width:768px){
+  .c-table-toolbar{padding:var(--sp-2) var(--sp-3)}
+  .c-table-toolbar .extra{margin-left:0;width:100%}
+  .c-table-tool .c-btn-xs{height:30px;min-height:var(--tap-min);min-width:var(--tap-min)}
+}
+
+/* ---------- 30. 树（≙ layui-tree；main.php 87 目录 / 804 文件） ----------
+   xbForm.tree 一次性 innerHTML 拼接，节点数 900 级不能卡。
+   缩进用 padding-left 层级变量（--lv），箭头用 border 三角，选中用 surface-active。 */
+.c-tree,.c-tree ul{list-style:none;margin:0;padding:0}
+.c-tree{font-size:var(--fs-13);color:var(--text);min-width:0}
+.c-tree-row{display:flex;align-items:center;gap:6px;min-height:30px;padding:3px 6px 3px 0;
+  border-radius:var(--radius-sm);cursor:pointer;min-width:0;
+  padding-left:calc(6px + var(--lv,0) * 14px);transition:background var(--dur-fast) var(--ease)}
+.c-tree-row:hover{background:var(--surface-2)}
+.c-tree-row:focus{outline:none}
+.c-tree-row:focus-visible{outline:2px solid var(--focus-ring);outline-offset:-2px}
+.c-tree-tg{flex:none;width:20px;height:20px;padding:0;margin:0;border:0;background:none;
+  cursor:pointer;display:grid;place-items:center;font-family:inherit;border-radius:var(--radius-sm)}
+.c-tree-tg::before{content:"";width:0;height:0;border:4px solid transparent;
+  border-left-color:var(--text-3);transition:transform var(--dur-fast) var(--ease)}
+.c-tree-node[aria-expanded="true"]>.c-tree-row .c-tree-tg::before{transform:rotate(90deg)}
+.c-tree-tg.is-leaf::before{display:none}
+.c-tree-tg:hover::before{border-left-color:var(--text)}
+.c-tree-tg.is-leaf{cursor:default}
+.c-tree-tx{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  line-height:1.5}
+.c-tree-n{flex:none;font-size:var(--fs-11);color:var(--text-3);
+  font-variant-numeric:tabular-nums}
+.c-tree-node.is-selected>.c-tree-row{background:var(--surface-active)}
+.c-tree-node.is-selected>.c-tree-row .c-tree-tx{font-weight:var(--fw-500);color:var(--text)}
+.c-tree-node[aria-expanded="false"]>ul{display:none}
+.c-tree>ul[hidden]{display:none}
+@media (max-width:768px){
+  .c-tree-row{min-height:var(--tap-min)}
+}
+@media (prefers-reduced-motion: reduce){
+  .c-tree-tg::before{transition:none}
+}
+
+/* ---------- 31. 上传区（xbForm.upload 的落点，≙ layui upload 的拖放框） ---------- */
+.c-upload{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.c-upload-zone{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:6px;min-height:110px;padding:var(--sp-4);border-radius:var(--radius);
+  background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--border);
+  color:var(--text-2);font-size:var(--fs-13);text-align:center;cursor:pointer;
+  transition:background var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease)}
+.c-upload-zone:hover{background:var(--surface-3);box-shadow:inset 0 0 0 1px var(--border-strong)}
+.c-upload-zone:focus{outline:none}
+.c-upload-zone:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.c-upload-zone.is-drag{background:var(--surface-active);box-shadow:inset 0 0 0 2px var(--primary)}
+.c-upload-zone .c-ic{width:26px;height:26px;color:var(--text-3)}
+.c-upload-zone .sub{font-size:var(--fs-12);color:var(--text-3);overflow-wrap:anywhere}
+.c-upload-zone input[type="file"]{position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.c-upload-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.c-upload-item{display:flex;align-items:center;gap:var(--sp-2);min-width:0;
+  padding:6px var(--sp-2);border-radius:var(--radius-sm);background:var(--surface-2);
+  font-size:var(--fs-12);color:var(--text-2)}
+.c-upload-item .name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;color:var(--text)}
+.c-upload-item .st{flex:none;font-size:var(--fs-12);font-variant-numeric:tabular-nums}
+.c-upload-item .st.ok{color:var(--success-text)}
+.c-upload-item .st.bad{color:var(--danger-text)}
+.c-upload-item .c-progress{flex:1 1 60px;max-width:220px}
+
+/* ---------- 32. 通用（非后台）增强 ----------
+   只放「不影响既有类」的规则。所有针对 admin.css 的压制见 §34（.c-ui 作用域）。 */
+.c-field-label,.c-field-body{float:none}
+.c-field,.c-table,.c-collapse,.c-tree,.c-progress,.c-upload{text-size-adjust:100%}
+
+/* ---------- 33. 组合边界 ----------
+   §29/.c-table-toolbar 与 .c-table-wrap 相接时去掉重复描边；
+   栅格里的表格（.c-field-body > .c-table-wrap）在窄屏仍可横滚。 */
+.c-table-wrap>.c-table-toolbar:first-child{border-top-left-radius:inherit;border-top-right-radius:inherit}
+.c-field-body>.c-table-wrap{min-width:0}
+.c-tab-panel>.c-table-wrap{margin-top:var(--sp-3)}
+
+/* ---------- 34. 后台宿主适配（`.c-ui` 包裹层；只影响包在里面的内容） ----------
+   为什么需要：Z-BlogPHP 后台 admin.css 有若干**全局元素选择器**，特异性高于单个 .c- 类，
+   会让组件在后台变蓝/变粗：
+     button{background:#3a6ea5;color:#fff;border:1px solid #3a6ea5;height:1.8em;padding:.15em 2em}
+     button:hover{background:#3399cc}                        (0,1,1)
+     label{float:left;line-height:30px;padding:0 5px}          (0,0,1)
+     table{box-shadow:0 0 .5em rgba(0,0,0,.2)}                 (0,0,1)
+     table>tbody>tr:nth-of-type(odd){background:#F4F4F4}       (0,1,3)
+     input,select{border:1px solid #999}                       (0,0,1)
+   处置：后台页把内容包进 `<div class="c-ui">`，本块用 (0,2,x) 特异性一次性让位并重述变体，
+   **不用 !important**。前台不出现 .c-ui，本块在前台零命中、零影响。
+   行悬停/斑马：`.c-table.c-table tbody tr` 已抬到 (0,2,1) 压住 admin 的 (0,1,3)（2>1）。 */
+.c-ui button.c-btn{background:none;border:0;margin:0;padding:0 16px;height:36px;
+  font-size:13px;line-height:1.2;color:var(--text-2);font-family:inherit;box-shadow:none}
+.c-ui button.c-btn-sm{height:30px;padding:0 10px;font-size:var(--fs-12)}
+.c-ui button.c-btn-xs{height:26px;padding:0 9px;font-size:var(--fs-12)}
+.c-ui button.c-btn-icon{width:32px;height:32px;padding:0}
+.c-ui .c-btn-primary,.c-ui button.c-btn-primary{background:var(--primary);color:var(--on-primary)}
+.c-ui .c-btn-primary:hover,.c-ui button.c-btn-primary:hover{background:var(--primary-hover);color:var(--on-primary)}
+.c-ui .c-btn-outline,.c-ui button.c-btn-outline{background:var(--surface);color:var(--text-2);
+  box-shadow:var(--shadow-ring-strong)}
+.c-ui .c-btn-outline:hover,.c-ui button.c-btn-outline:hover{color:var(--text);box-shadow:var(--shadow-ring-pop)}
+.c-ui .c-btn-ghost,.c-ui button.c-btn-ghost{background:none;color:var(--text-2)}
+.c-ui .c-btn-ghost:hover,.c-ui button.c-btn-ghost:hover{background:var(--surface-2);color:var(--text)}
+.c-ui .c-btn-danger,.c-ui button.c-btn-danger{background:var(--surface);color:var(--danger-text);
+  box-shadow:var(--shadow-ring-strong)}
+.c-ui .c-btn-danger:hover,.c-ui button.c-btn-danger:hover{background:var(--danger-bg);color:var(--danger-text)}
+.c-ui button.c-btn[disabled],.c-ui button.c-btn.disabled{opacity:.45}
+/* 按钮自身不能继承 admin 的 line-height:30px 造成的竖直偏移 */
+.c-ui button,.c-ui input,.c-ui select,.c-ui textarea{font-family:inherit}
+.c-ui label.c-field-label,.c-ui label.c-check,.c-ui label.c-radio{float:none;line-height:1.5;padding:0}
+.c-ui label.c-field-label{padding:8px 0 0}
+.c-ui table.c-table{box-shadow:none;margin:0;background:var(--surface)}
+.c-ui input.c-input,.c-ui select.c-select,.c-ui textarea.c-input{border:0}
+/* 分页按钮（xbForm 生成，后台里可能是 <button>）：双类压过 admin 的 button 规则 */
+/* 分页钮：admin 的 `button{background:#3a6ea5;padding:.15em 2em;height:1.8em}` 需压掉。
+   .c-pg-tx 是全新类，不受作用域限制（放全局便于复用）。 */
+.c-ui .c-pg,.c-ui .c-pg.c-pg{background:none;border:0;color:var(--text-2);height:32px;min-width:32px;
+  padding:0 8px;margin:0;line-height:1;font-family:inherit;cursor:pointer;box-shadow:none;
+  font-size:var(--fs-13);border-radius:var(--radius)}
+.c-ui .c-pg:hover{background:var(--surface-2);color:var(--text)}
+.c-ui .c-pg.on{background:var(--primary);color:var(--on-primary);font-weight:var(--fw-500)}
+.c-ui .c-pg.on:hover{background:var(--primary-hover);color:var(--on-primary)}
+.c-ui .c-pg[disabled]{opacity:.4;cursor:not-allowed;background:none;color:var(--text-3)}
+.c-pg-tx{flex:none;font-size:var(--fs-12);color:var(--text-3);font-variant-numeric:tabular-nums;
+  white-space:nowrap;padding:0 var(--sp-2)}
+.c-pg-tx b{color:var(--text-2);font-weight:var(--fw-600)}
+/* 斑马/悬停：admin 的 nth-of-type(odd) 是 (0,1,3)，这里 .c-ui 前缀后是 (0,2,3)，稳压 */
+.c-ui .c-table tbody tr,.c-ui .c-table.c-table tbody tr{background:var(--surface)}
+.c-ui .c-table tbody tr:hover{background:var(--surface-2)}
+.c-ui .c-table tbody tr.is-selected{background:var(--surface-active)}
+.c-ui .c-table tbody tr.is-selected:hover{background:var(--surface-2)}
+.c-ui .c-table .c-table-ck input{margin:0 auto}
+.c-ui .c-table-tool .c-btn-xs{height:26px}
+/* 上传区里的 file input 绝对定位需要定位上下文 */
+.c-upload-zone{position:relative}
+/* 树/表格在窄屏的横向兜底（.c-table-wrap 已有 overflow-x:auto） */
+.c-upload-item .c-progress{min-width:0}
